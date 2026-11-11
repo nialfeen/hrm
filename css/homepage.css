@@ -268,6 +268,7 @@ body {
 .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;   /* เพิ่มบรรทัดนี้ */
     gap: 14px;
     margin-bottom: 36px;
 }
