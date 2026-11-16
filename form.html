@@ -10,6 +10,14 @@
     <link rel="stylesheet" href="css/benner.css">
     <link rel="stylesheet" href="css/form.css">
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* บรรทัดที่ 2 (คอลัมน์ F / G) */
+.line2 { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #ddd; font-size: .92em; color: #555; }
+.col-btn .line2 { color: inherit; }
+        
+        /* ปรับสีปุ่ม "เปิดลิงก์" ได้ที่นี่ */
+        /* .btn-open { background: #1e88e5; } */
+    </style>
 </head>
 <body>
 
@@ -87,16 +95,19 @@
         SHEET_ID: '1gFy0aJy_GhIgxb82kcQ85xEoPpSfvtMxq6GAVziXWKY',
         SHEET_NAME: 'เอกสาร',
         THEMES: ['t-green', 't-amber'],
-        DL_ICON: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>`
+        DL_ICON: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>`,
+        OPEN_ICON: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>`
     };
 
     let allData = {};
 
+    // คลิกที่แถว = ดาวน์โหลดปุ่มแรก (คลิกที่ปุ่ม/ลิงก์เองให้ทำงานตามปกติ)
     document.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
         const row = e.target.closest('tr');
         if (!row) return;
-        const link = row.querySelector('.btn:not(.disabled)');
-        if (link && e.target.tagName !== 'A') window.open(link.href, '_blank');
+        const link = row.querySelector('.btn:not(.disabled):not(.btn-open)');
+        if (link) window.open(link.href, '_blank');
     });
 
     document.addEventListener('DOMContentLoaded', init);
@@ -126,7 +137,11 @@
         return rows.slice(1).reduce((acc, r) => {
             const category = r[1] || 'อื่น ๆ';
             if (!acc[category]) acc[category] = [];
-            acc[category].push({ name: r[2], type: r[3], link: r[4] });
+            acc[category].push({
+                name: r[2], type: r[3], link: r[4],
+                name2: (r[5] || '').trim(),   // คอลัมน์ F = ข้อความบรรทัดที่ 2
+                link2: (r[6] || '').trim()    // คอลัมน์ G = ลิงก์บรรทัดที่ 2
+            });
             return acc;
         }, {});
     }
@@ -158,7 +173,10 @@
         const searchTerm = query.toLowerCase().trim();
         const filtered = {};
         for (const [category, items] of Object.entries(allData)) {
-            const filteredItems = items.filter(item => item.name.toLowerCase().includes(searchTerm));
+            const filteredItems = items.filter(item =>
+                (item.name || '').toLowerCase().includes(searchTerm) ||
+                (item.name2 || '').toLowerCase().includes(searchTerm)
+            );
             if (filteredItems.length > 0) filtered[category] = filteredItems;
         }
         if (Object.keys(filtered).length === 0) {
@@ -178,16 +196,31 @@
                 const word = isWordFile(item.link, item.type);
                 const href = word ? getDownloadUrl(item.link) : (isValid ? item.link : '#');
 
+                const hasLine2 = item.name2 || item.link2;
+                const isValid2 = item.link2?.startsWith('http');
+
                 return `<tr>
-                    <td class="col-name">${item.name}</td>
+                    <td class="col-name">
+                        <div class="line1">${item.name}</div>
+                        ${hasLine2 ? `<div class="line2">${item.name2}</div>` : ''}
+                    </td>
                     <td class="col-type">${item.type ? `<span class="badge">${item.type}</span>` : ''}</td>
                     <td class="col-btn">
-                        <a href="${href}"
-                           class="btn ${isValid ? '' : 'disabled'}"
-                           ${word ? 'download' : 'target="_blank"'}
-                           rel="noopener">
-                            ดาวน์โหลด ${CONFIG.DL_ICON}
-                        </a>
+                        <div class="line1">
+                            <a href="${href}"
+                               class="btn ${isValid ? '' : 'disabled'}"
+                               ${word ? 'download' : 'target="_blank"'}
+                               rel="noopener">
+                                ดาวน์โหลด ${CONFIG.DL_ICON}
+                            </a>
+                        </div>
+                        ${hasLine2 ? `<div class="line2">
+                            <a href="${isValid2 ? item.link2 : '#'}"
+                               class="btn btn-open ${isValid2 ? '' : 'disabled'}"
+                               target="_blank" rel="noopener">
+                                เปิดลิงก์ ${CONFIG.OPEN_ICON}
+                            </a>
+                        </div>` : ''}
                     </td>
                 </tr>`;
             }).join('');
@@ -228,4 +261,3 @@
     <script src="js/page-log.js"></script>
 </body>
 </html>
-

@@ -14,6 +14,9 @@
     --green-text: #1a7a4a;
     --amber-bg: #fef3e2;
     --amber-text: #b45309;
+    --teal: #1d4ed8;
+    --teal-dark: #1e3a8a;
+    --teal-light: #dbeafe;
 }
 
 *, *::before, *::after {
@@ -152,12 +155,16 @@ body {
 }
 
 .section-header .col {
-    width: 150px;
     text-align: center;
     font-weight: 600;
     font-size: 13px;
     opacity: 0.75;
 }
+
+/* ความกว้างหัวคอลัมน์ให้ตรงกับเซลล์ด้านล่าง (td มี padding 20px ซ้าย-ขวา) */
+.col-h-type { width: 150px; }
+.col-h-btn  { width: 170px; }
+.col-h-link { width: 170px; }
 
 /* ─── TABLE ─── */
 .table {
@@ -194,6 +201,17 @@ body {
 .col-name  { width: auto; line-height: 1.5; }
 .col-type  { width: 150px; text-align: center; }
 .col-btn   { width: 170px; text-align: center; }
+.col-link  { width: 170px; text-align: center; }
+
+/* บรรทัดที่ 2 ในคอลัมน์ชื่อ (คอลัมน์ F) */
+.line2 {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--gray-300);
+    padding-left: 24px;   /* ย่อหน้าเข้า 1 tab — ปรับตัวเลขได้ */
+    font-size: 13px;
+    color: #6b7280;
+}
 
 /* ─── BADGE ─── */
 .badge {
@@ -248,6 +266,26 @@ body {
 
 .btn:active { transform: scale(0.96); }
 
+/* ปุ่ม "เปิดลิงก์" (คอลัมน์ G) — สีน้ำเงิน แยกจากปุ่มดาวน์โหลดสีกรม */
+.btn-open {
+    background: var(--teal);
+    color: var(--teal-light);
+    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.28);
+}
+
+.btn-open svg { fill: var(--teal-light); }
+
+.btn-open:hover {
+    background: var(--teal-dark);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.4);
+}
+
+.btn-open:hover svg {
+    fill: #fff;
+    transform: translate(2px, -2px);
+}
+
 .btn.disabled {
     background: var(--gray-200);
     color: #9ca3af;
@@ -272,7 +310,8 @@ body {
     .search-box-wrap { width: 100%; }
     .section-header .col { display: none; }
     .table td.col-type { display: none; }
-    .table td.col-btn { width: auto; padding: 10px 12px; }
+    .table td.col-btn,
+    .table td.col-link { width: auto; padding: 10px 6px; }
     .btn { width: 100%; justify-content: center; }
     .table td { padding: 11px 14px; }
 }
