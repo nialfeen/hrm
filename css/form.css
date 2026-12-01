@@ -270,7 +270,7 @@ body {
 .btn-open {
     background: var(--teal);
     color: var(--teal-light);
-    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.28);
+    box-shadow: 0 2px 8px rgba(193, 197, 209, 0.28);
 }
 
 .btn-open svg { fill: var(--teal-light); }
