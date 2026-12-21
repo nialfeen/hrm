@@ -3,17 +3,16 @@
 /* ─── HERO ─── */
 .hero {
     position: relative;
-    width: 100 % ;
-    min - height: 240 px;
+    width: 100%;
+    min-height: 240px;
     display: flex;
-    align - items: center;
-    justify - content: center;
+    align-items: center;
+    justify-content: center;
     overflow: visible;
-    font - family: 'Sarabun',
-    sans - serif;
+    font-family: 'Sarabun', sans-serif;
 }
 
-.hero - bg {
+.hero-bg {
     position: absolute;
     inset: 0;
     background: #0d1e30;
@@ -177,62 +176,62 @@
 .ew-line {
     width: 40px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, # c9a84c);
+    background: linear-gradient(90deg, transparent, #c9a84c);
 }
 
-.ew - line.r {
-        background: linear - gradient(90 deg, #c9a84c, transparent);
-    }
+.ew-line.r {
+    background: linear-gradient(90deg, #c9a84c, transparent);
+}
 
-    .ew - dot {
-        width: 4 px;
-        height: 4 px;
-        border - radius: 50 % ;
-        background: #c9a84c;
-        opacity: .7;
-    }
+.ew-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #c9a84c;
+    opacity: .7;
+}
 
-    /* ─── TEXT ─── */
-    .hero - text {
-        display: flex;
-        flex - direction: column;
-        align - items: center;
-        gap: 3 px;
-    }
+/* ─── TEXT ─── */
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
 
-    .hero - title - th {
-        font - size: 1.6 rem;
-        font - weight: 800;
-        color: #fff;
-        letter - spacing: .03 em;
-        text - shadow: 0 1 px 8 px rgba(0, 0, 0, .6);
-    }
+.hero-title-th {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: .03em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
+}
 
-    .hero - title - en {
-        font - size: 1.05 rem;
-        font - weight: 800;
-        color: rgba(226, 201, 126, .9);
-        letter - spacing: .2 em;
-        text - shadow: 0 1 px 6 px rgba(0, 0, 0, .5);
-    }
+.hero-title-en {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: rgba(226, 201, 126, .9);
+    letter-spacing: .2em;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .5);
+}
 
-    /* ─── FOOTER ORNAMENT ─── */
-    .foot - orn {
-        display: flex;
-        align - items: center;
-        gap: 7 px;
-        margin - top: 2 px;
-    }
+/* ─── FOOTER ORNAMENT ─── */
+.foot-orn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 2px;
+}
 
-    .fdash {
-        height: 1 px;
-        background: rgba(201, 168, 76, .3);
-    }
+.fdash {
+    height: 1px;
+    background: rgba(201, 168, 76, .3);
+}
 
-    .fdiamond {
-        width: 5 px;
-        height: 5 px;
-        background: #c9a84c;
-        opacity: .45;
-        transform: rotate(45 deg);
-    }
+.fdiamond {
+    width: 5px;
+    height: 5px;
+    background: #c9a84c;
+    opacity: .45;
+    transform: rotate(45deg);
+}
