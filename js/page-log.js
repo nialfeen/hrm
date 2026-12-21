@@ -1,4 +1,4 @@
-(function () {
+(function() {
     const STORAGE_KEY = 'hrm_page_log_v1';
     const MAX_ENTRIES = 300;
 
@@ -24,7 +24,9 @@
         const now = new Date();
         return {
             ts: now.toISOString(),
-            dateTh: now.toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' }),
+            dateTh: now.toLocaleString('th-TH', {
+                timeZone: 'Asia/Bangkok'
+            }),
             page: document.title || 'Untitled page',
             url: window.location.href,
             path: window.location.pathname,
@@ -45,18 +47,20 @@
         console.info('[page-log] logged', logs[logs.length - 1]);
     }
 
-    window.getPageLogs = function () {
+    window.getPageLogs = function() {
         return readLogs();
     };
 
-    window.clearPageLogs = function () {
+    window.clearPageLogs = function() {
         writeLogs([]);
         return [];
     };
 
-    window.downloadPageLogs = function () {
+    window.downloadPageLogs = function() {
         const logs = readLogs();
-        const blob = new Blob([JSON.stringify(logs, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify(logs, null, 2)], {
+            type: 'application/json'
+        });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
@@ -67,9 +71,10 @@
     };
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', appendLog, { once: true });
+        document.addEventListener('DOMContentLoaded', appendLog, {
+            once: true
+        });
     } else {
         appendLog();
     }
 })();
-

@@ -1,583 +1,920 @@
-<!DOCTYPE html>
-<html lang="th">
+< !DOCTYPE html >
+    <
+    html lang = "th" >
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=1280">
-    <title>ข้อมูลบุคลากร</title>
-    <link rel="icon" href="image/logo/logo-โรงพยาบาลปัตตานี.png">
-    <link rel="stylesheet" href="css/menu.css">
-    <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="css/benner.css">
-    <link rel="stylesheet" href="css/personnel.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <style>
-        /* ── Export modal ── */
-        .export-modal-overlay {
-            display: none; position: fixed; inset: 0; z-index: 9999;
-            background: rgba(20, 20, 25, .5);
-            align-items: center; justify-content: center;
-        }
-        .export-modal-overlay.show { display: flex; }
-        .export-modal {
-            background: #fff; border-radius: 12px; width: min(480px, 92vw);
-            max-height: 86vh; display: flex; flex-direction: column;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, .25); overflow: hidden;
-        }
-        .export-modal-title { font-weight: 700; font-size: 16px; padding: 18px 20px 4px; }
-        .export-modal-toolbar { display: flex; gap: 8px; padding: 8px 20px; }
-        .export-modal-toolbar button {
-            font-size: 12px; padding: 4px 10px; border-radius: 6px;
-            border: 1px solid #ddd; background: #f7f7f7; cursor: pointer;
-        }
-        .export-modal-toolbar button:hover { background: #eee; }
-        .export-field-list {
-            padding: 4px 20px 12px;
-            display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px;
-        }
-        .export-modal-body { overflow-y: auto; flex: 1; }
-        .export-warn { margin: 8px 20px 0; padding: 8px 12px; border-radius: 8px; background: #FEF3C7; color: #92400E; font-size: 13px; line-height: 1.5; }
-        .export-pos-wrap { padding: 4px 20px 10px; border-top: 1px solid #eee; }
-        .export-pos-tools { display: flex; gap: 6px; margin-bottom: 6px; }
-        .export-pos-tools input { flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; }
-        .export-pos-tools button { font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid #ddd; background: #f7f7f7; cursor: pointer; white-space: nowrap; }
-        .export-pos-tools button:hover { background: #eee; }
-        .export-pos-list { max-height: 180px; overflow-y: auto; border: 1px solid #eee; border-radius: 8px; padding: 4px 8px; }
-        .export-pos-list label { display: flex; align-items: center; gap: 8px; padding: 4px 2px; font-size: 14px; cursor: pointer; }
-        .export-pos-list label.hidden { display: none; }
-        .export-pos-list .cnt { margin-left: auto; color: #999; font-size: 12px; }
-        .export-pos-list .sub { display: block; color: #888; font-size: 12px; line-height: 1.3; }
-        .export-type-summary { margin-bottom: 6px; padding: 8px 10px; border-radius: 8px; background: #EEF6F3; font-size: 13px; line-height: 1.6; }
-        .export-field-opt {
-            display: flex; align-items: center; gap: 8px;
-            padding: 6px 4px; font-size: 14px; cursor: pointer; border-radius: 6px;
-        }
-        .export-field-opt:hover { background: #f5f5f5; }
-        .export-field-opt input { width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+    <
+    head >
+    <
+    meta charset = "UTF-8" >
+    <
+    meta name = "viewport"
+content = "width=1280" >
+    <
+    title > ข้ อมูลบุคลากร < /title> <
+    link rel = "icon"
+href = "image/logo/logo-โรงพยาบาลปัตตานี.png" >
+    <
+    link rel = "stylesheet"
+href = "css/menu.css" >
+    <
+    link rel = "stylesheet"
+href = "css/footer.css" >
+    <
+    link rel = "stylesheet"
+href = "css/benner.css" >
+    <
+    link rel = "stylesheet"
+href = "css/personnel.css" >
+    <
+    link rel = "stylesheet"
+href =
+    "https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap" >
+    <
+    script src = "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" > < /script> <
+    script src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" > < /script> <
+    style >
+    /* ── Export modal ── */
+    .export-modal - overlay {
+        display: none;position: fixed;inset: 0;z - index: 9999;
+        background: rgba(20, 20, 25, .5);
+        align - items: center;justify - content: center;
+    }
+    .export-modal - overlay.show {
+        display: flex;
+    }
+    .export-modal {
+        background: #fff;border - radius: 12 px;width: min(480 px, 92 vw);
+        max - height: 86 vh;display: flex;flex - direction: column;
+        box - shadow: 0 10 px 40 px rgba(0, 0, 0, .25);overflow: hidden;
+    }
+    .export-modal - title {
+        font - weight: 700;
+        font - size: 16 px;
+        padding: 18 px 20 px 4 px;
+    }
+    .export-modal - toolbar {
+        display: flex;gap: 8 px;padding: 8 px 20 px;
+    }
+    .export-modal - toolbar button {
+        font - size: 12 px;
+        padding: 4 px 10 px;
+        border - radius: 6 px;
+        border: 1 px solid #ddd;
+        background: #f7f7f7;
+        cursor: pointer;
+    }
+    .export-modal - toolbar button: hover {
+        background: #eee;
+    }
+    .export-field - list {
+        padding: 4 px 20 px 12 px;
+        display: grid;grid - template - columns: 1 fr 1 fr;gap: 4 px 12 px;
+    }
+    .export-modal - body {
+        overflow - y: auto;
+        flex: 1;
+    }
+    .export-warn {
+        margin: 8 px 20 px 0;padding: 8 px 12 px;border - radius: 8 px;background: #FEF3C7;color: #92400E; font-size: 13px; line-height: 1.5; }
+        .export-pos-wrap { padding: 4px 20px 10px; border-top: 1px solid # eee;
+    }
+    .export-pos - tools {
+        display: flex;gap: 6 px;margin - bottom: 6 px;
+    }
+    .export-pos - tools input {
+        flex: 1;min - width: 0;padding: 6 px 10 px;border: 1 px solid #ddd;border - radius: 6 px;font - size: 13 px;
+    }
+    .export-pos - tools button {
+        font - size: 12 px;
+        padding: 4 px 10 px;
+        border - radius: 6 px;
+        border: 1 px solid #ddd;
+        background: #f7f7f7;
+        cursor: pointer;
+        white - space: nowrap;
+    }
+    .export-pos - tools button: hover {
+        background: #eee;
+    }
+    .export-pos - list {
+        max - height: 180 px;
+        overflow - y: auto;
+        border: 1 px solid #eee;
+        border - radius: 8 px;
+        padding: 4 px 8 px;
+    }
+    .export-pos - list label {
+        display: flex;align - items: center;gap: 8 px;padding: 4 px 2 px;font - size: 14 px;cursor: pointer;
+    }
+    .export-pos - list label.hidden {
+        display: none;
+    }
+    .export-pos - list.cnt {
+        margin - left: auto;
+        color: #999; font-size: 12px; }
+        .export-pos-list .sub { display: block; color: # 888;
+        font - size: 12 px;
+        line - height: 1.3;
+    }
+    .export-type - summary {
+        margin - bottom: 6 px;
+        padding: 8 px 10 px;
+        border - radius: 8 px;
+        background: #EEF6F3;
+        font - size: 13 px;
+        line - height: 1.6;
+    }
+    .export-field - opt {
+        display: flex;align - items: center;gap: 8 px;
+        padding: 6 px 4 px;font - size: 14 px;cursor: pointer;border - radius: 6 px;
+    }
+    .export-field - opt: hover {
+        background: #f5f5f5;
+    }
+    .export-field - opt input {
+        width: 16 px;height: 16 px;cursor: pointer;flex - shrink: 0;
+    }
 
-        .export-split-wrap,
-        .export-passcode-wrap { padding: 4px 20px 10px; border-top: 1px solid #eee; }
-        .export-split-label,
-        .export-passcode-label { display: block; font-size: 13px; color: #555; margin: 10px 0 6px; }
+    .export-split - wrap,
+    .export-passcode - wrap {
+        padding: 4 px 20 px 10 px;border - top: 1 px solid #eee;
+    }
+    .export-split - label,
+    .export-passcode - label {
+        display: block;font - size: 13 px;color: #555; margin: 10px 0 6px; }
         .export-split-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 10px; }
         .export-split-options label { display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
         .export-split-options input { cursor: pointer; }
         .export-passcode-input {
             width: 100%; box-sizing: border-box; padding: 9px 12px;
-            border: 1px solid #ddd; border-radius: 8px; font-size: 14px;
+            border: 1px solid # ddd;border - radius: 8 px;font - size: 14 px;
+    }
+    .export-passcode - input: focus {
+        outline: none;border - color: #1D9E75; }
+
+        .export-modal-actions { display: flex; gap: 10px; padding: 14px 20px; border-top: 1px solid # eee;
+    }
+    .export-modal - actions button {
+        flex: 1;padding: 10 px;border - radius: 8 px;border: none;
+        font - size: 14 px;font - weight: 600;cursor: pointer;
+    }
+    .export-btn - confirm {
+        background: #1D9E75; color: # fff;
+    }
+    .export-btn - confirm: hover {
+        background: #17835f; }
+        .export-btn-cancel { background: # f0f0f0;color: #333; }
+        .export-btn-cancel:hover { background: # e2e2e2;
+    }
+
+    /* ── Filters bar: ช่องกรองเป็นกริด 4 คอลัมน์ (7 ตัวกรอง) ปุ่มรีเซ็ต/ดาวน์โหลดแยกกลุ่มไม่เบียดตัวกรอง ── */
+    .filters - bar {
+        display: flex;flex - wrap: wrap;align - items: flex - start;
+        gap: 16 px;justify - content: space - between;
+    }
+    .filters - fields {
+        display: flex;align - items: flex - start;gap: 10 px;flex: 1 1 640 px;min - width: 0;
+    }
+    .filter - dropdowns {
+        display: grid;grid - template - columns: repeat(4, minmax(150 px, 1 fr));
+        gap: 10 px;flex: 1;min - width: 0;
+    }
+    .filters - actions {
+        display: flex;gap: 10 px;flex: 0 0 auto;align - self: flex - start;
+    }
+    .filter - dropdowns.ms - wrap {
+        max - width: none;
+    }
+    .filter - dropdowns.ms - wrap.ms - btn {
+        width: 100 % ;box - sizing: border - box;
+    }
+    .filter - dropdowns.ms - wrap.ms - panel {
+        min - width: 260 px;
+    }
+    .filter - dropdowns.ms - wrap.ms - option - label {
+        white - space: normal;
+        line - height: 1.35;
+    }
+@media(max - width: 900 px) {
+        .filter - dropdowns {
+            grid - template - columns: repeat(2, minmax(150 px, 1 fr));
         }
-        .export-passcode-input:focus { outline: none; border-color: #1D9E75; }
+    } <
+    /style> <
+    /head>
 
-        .export-modal-actions { display: flex; gap: 10px; padding: 14px 20px; border-top: 1px solid #eee; }
-        .export-modal-actions button {
-            flex: 1; padding: 10px; border-radius: 8px; border: none;
-            font-size: 14px; font-weight: 600; cursor: pointer;
+    <
+    body >
+
+    <
+    !--Loading overlay-- >
+    <
+    div id = "loadingOverlay" >
+    <
+    div class = "spinner" > < /div> <
+    div class = "loading-text" > กำลั งโหลดข้ อมูล… < /div> <
+    /div>
+
+    <
+    !--Header-- >
+    <
+    header class = "site-header" >
+    <
+    div class = "header-inner" >
+    <
+    a href = "homepage.html"
+style = "text-decoration:none;color:inherit;display:contents;" >
+    <
+    div class = "logo-block" >
+    <
+    img src = "image/logo/logo-โรงพยาบาลปัตตานี.png"
+width = "50"
+height = "50"
+alt = "โรงพยาบาลปัตตานี" >
+    <
+    div class = "logo-text" >
+    <
+    h1 > กลุ่ มงานทรั พยากรบุคคล < /h1> <
+    p > โรงพยาบาลปั ตตานี < /p> <
+    /div> <
+    /div> <
+    /a>
+
+    <
+    nav class = "main-nav" >
+    <
+    a href = "homepage.html" > หน้ าแรก < /a> <
+    div class = "nav-dropdown" >
+    <
+    a href = "#" > โครงสร้ าง < span class = "chevron" > < /span></a >
+    <
+    div class = "dropdown-menu" >
+    <
+    a href = "hospital.html" > โครงสร้ างโรงพยาบาลปั ตตานี < /a> <
+    a href = "administrator.html" > โครงสร้ างภารกิจอำนวยการ < /a> <
+    a href = "hrm.html" > โครงสร้ างกลุ่ มงานทรั พยากรบุคคล < /a> <
+    /div> <
+    /div> <
+    a href = "personnel.html"
+class = "active" > ข้ อมูลบุคลากร < /a> <
+    a href = "form.html" > เอกสารต่ าง ๆ < /a> <
+    a href = "news.html" > ข่ าวประกาศ < /a> <
+    /nav>
+
+    <
+    div class = "header-status" >
+    <
+    div class = "status-top" > เวลาทำการ < /div> <
+    div class = "status-row" >
+    <
+    div class = "status-dot" > < /div> <
+    span class = "status-label" > จั นทร์– ศุกร์ & nbsp;
+08: 30– 16: 30 น. < /span> <
+    /div> <
+    /div> <
+    /div> <
+    /header>
+
+    <
+    !--Banner-- >
+    <
+    section class = "hero" >
+    <
+    div class = "hero-bg" > < img src = "image/benner.JPG"
+alt = "" > < /div> <
+    div class = "hero-overlay" > < /div> <
+    div class = "hero-content" >
+    <
+    div class = "logos" >
+    <
+    div class = "logo-circle" > < img src = "image/logo/logo-กระทรวงสาธารณสุข.png"
+alt = "กระทรวงสาธารณสุข" > < /div> <
+    div class = "logo-sep" > < /div> <
+    div class = "logo-circle" > < img src = "image/logo/logo-โรงพยาบาลปัตตานี.png"
+alt = "โรงพยาบาลปัตตานี" > < /div> <
+    /div> <
+    div class = "eyebrow" >
+    <
+    span class = "ew-line" > < /span> <
+    span class = "ew-dot" > < /span> <
+    span class = "ew-dot"
+style = "opacity:.35;width:3px;height:3px" > < /span> <
+    span class = "ew-dot"
+style = "opacity:.35;width:3px;height:3px" > < /span> <
+    span class = "ew-line r" > < /span> <
+    /div> <
+    div class = "hero-text" >
+    <
+    div class = "hero-title-th" > ข้ อมูลบุคลากร < /div> <
+    div class = "hero-title-en" > PERSONNEL INFORMATION < /div> <
+    /div> <
+    div class = "foot-orn" >
+    <
+    span class = "fdash"
+style = "width:36px" > < /span> <
+    span class = "fdiamond" > < /span> <
+    span class = "fdash"
+style = "width:10px" > < /span> <
+    span class = "fdiamond"
+style = "opacity:.25;width:3px;height:3px" > < /span> <
+    span class = "fdash"
+style = "width:10px" > < /span> <
+    span class = "fdiamond" > < /span> <
+    span class = "fdash"
+style = "width:36px" > < /span> <
+    /div> <
+    /div> <
+    /section>
+
+    <
+    !--Main content-- >
+    <
+    div class = "wrap" >
+
+    <
+    !--Error box-- >
+    <
+    div id = "errorBox" >
+    <
+    strong > ⚠️ไม่ สามารถโหลดข้ อมูลจาก Google Sheets ได้ < /strong> <
+    span id = "errorMsg" > < /span><br><br> <
+    button class = "refresh-btn"
+onclick = "loadSheetData()" > ↻โหลดใหม่ < /button> <
+    /div>
+
+    <
+    !--Filters-- >
+    <
+    div class = "filters-bar" >
+    <
+    div class = "filters-fields" >
+    <
+    span class = "filter-label" > กรอง: < /span> <
+    div class = "filter-dropdowns" >
+    <
+    div id = "ms-type"
+class = "ms-wrap" > < /div> <
+div id = "ms-mission"
+class = "ms-wrap" > < /div> <
+div id = "ms-dept1"
+class = "ms-wrap" > < /div> <
+div id = "ms-dept"
+class = "ms-wrap" > < /div> <
+div id = "ms-pos"
+class = "ms-wrap" > < /div> <
+div id = "ms-religion"
+class = "ms-wrap" > < /div> <
+div id = "ms-gen"
+class = "ms-wrap" > < /div> <
+/div> <
+/div> <
+div class = "filters-actions" >
+<
+button class = "filter-reset"
+onclick = "resetFilters()" > รีเซ็ ต < /button> <
+    button class = "filter-reset"
+id = "exportExcelBtn"
+onclick = "openExportModal()"
+style = "background:#1D9E75;border-color:#1D9E75;color:#fff;" > ⬇ดาวน์ โหลด Excel < /button> <
+    /div> <
+    /div>
+
+    <
+    !--KPI cards-- >
+    <
+    div class = "kpi-row"
+id = "kpiRow" > < /div>
+
+    <
+    !--Charts row: type / generation / religion-- >
+    <
+    div class = "charts-grid-3" >
+    <
+    div class = "chart-card" >
+    <
+    div class = "chart-title" > < span class = "chart-title-dot"
+style = "background:var(--blue)" > < /span>ประเภทเจ้าหน้าที่</div >
+    <
+    div style = "height:190px" > < canvas id = "donutType" > < /canvas></div >
+    <
+    div id = "legendType"
+class = "legend-wrap" > < /div> <
+/div> <
+div class = "chart-card" >
+<
+div class = "chart-title" > < span class = "chart-title-dot"
+style = "background:var(--purple)" > < /span>Generation</div >
+    <
+    div style = "height:190px" > < canvas id = "donutGen" > < /canvas></div >
+    <
+    div id = "legendGen"
+class = "legend-wrap" > < /div> <
+/div> <
+div class = "chart-card" >
+<
+div class = "chart-title" > < span class = "chart-title-dot"
+style = "background:var(--teal)" > < /span>ศาสนา</div >
+    <
+    div style = "height:190px" > < canvas id = "donutReligion" > < /canvas></div >
+    <
+    div id = "legendReligion"
+class = "legend-wrap" > < /div> <
+/div> <
+/div>
+
+<
+!--Department bar chart-- >
+<
+div class = "bar-section" >
+<
+div class = "bar-section-header" >
+<
+div class = "chart-title"
+style = "margin:0" >
+    <
+    span class = "chart-title-dot"
+style = "background:var(--purple)" > < /span>จำนวนบุคลากรแต่ละกลุ่มงาน <
+    /div> <
+    div class = "bar-tab-row" >
+    <
+    button class = "bar-tab active"
+onclick = "setDeptView('top10', this)" > 10 อั นดั บแรก < /button> <
+    button class = "bar-tab"
+onclick = "setDeptView('all', this)" > ทั้ งหมด < /button> <
+    /div> <
+    /div> <
+    div id = "deptBars"
+class = "hbar-list" > < /div> <
+/div>
+
+<
+!--Position bar chart-- >
+<
+div class = "bar-section" >
+<
+div class = "bar-section-header" >
+<
+div class = "chart-title"
+style = "margin:0" >
+    <
+    span class = "chart-title-dot"
+style = "background:var(--amber)" > < /span>จำนวนบุคลากรแต่ละตำแหน่ง <
+    /div> <
+    div class = "bar-tab-row" >
+    <
+    button class = "bar-tab active"
+onclick = "setPosView('top10', this)" > 10 อั นดั บแรก < /button> <
+    button class = "bar-tab"
+onclick = "setPosView('all', this)" > ทั้ งหมด < /button> <
+    /div> <
+    /div> <
+    div id = "posBars"
+class = "hbar-list" > < /div> <
+/div>
+
+<
+/div><!-- /.wrap-- >
+
+<
+!--Export field selection modal-- >
+<
+div id = "exportModalOverlay"
+class = "export-modal-overlay"
+onclick = "if (event.target === this) closeExportModal()" >
+    <
+    div class = "export-modal" >
+    <
+    div class = "export-modal-title" > เลือกข้ อมูลที่ ต้ องการดึงออก < /div> <
+    div class = "export-modal-body" >
+    <
+    div id = "exportWarn" > < /div> <
+    div class = "export-modal-toolbar" >
+    <
+    button type = "button"
+onclick = "exportSetAll(true)" > เลือกทั้ งหมด < /button> <
+    button type = "button"
+onclick = "exportSetAll(false)" > ล้ างทั้ งหมด < /button> <
+    /div> <
+    div id = "exportFieldList"
+class = "export-field-list" > < /div> <
+div class = "export-split-wrap" >
+<
+label class = "export-split-label" > แยกชีทตาม < /label> <
+    div id = "exportSplitOptions"
+class = "export-split-options" > < /div> <
+/div> <
+div class = "export-pos-wrap" >
+<
+label class = "export-split-label" > เลือกตำแหน่ งที่ ต้ องการ < span id = "exportPosCount" > < /span></label >
+    <
+    div class = "export-pos-tools" >
+    <
+    input type = "text"
+id = "exportPosSearch"
+placeholder = "ค้นหาตำแหน่ง…"
+autocomplete = "off" >
+    <
+    button type = "button"
+onclick = "exportPosSetAll(true)" > เลือกทั้ งหมด < /button> <
+    button type = "button"
+onclick = "exportPosSetAll(false)" > ล้ าง < /button> <
+    /div> <
+    div id = "exportTypeSummary"
+class = "export-type-summary" > < /div> <
+div id = "exportPosList"
+class = "export-pos-list" > < /div> <
+/div> <
+div class = "export-passcode-wrap" >
+<
+label
+for = "exportPasscode"
+class = "export-passcode-label" > กรุณาใส่ รหั สก่ อนดาวน์ โหลด < /label> <
+    input type = "password"
+id = "exportPasscode"
+class = "export-passcode-input"
+placeholder = "รหัส"
+autocomplete = "off" >
+    <
+    /div> <
+    /div><!-- /.export-modal - body-- >
+    <
+    div class = "export-modal-actions" >
+    <
+    button type = "button"
+class = "export-btn-confirm"
+onclick = "confirmExport()" > ดาวน์ โหลด Excel < /button> <
+    button type = "button"
+class = "export-btn-cancel"
+onclick = "closeExportModal()" > ยกเลิก < /button> <
+    /div> <
+    /div> <
+    /div>
+
+    <
+    div id = "footer" > < /div>
+
+    <
+    script >
+    /* ══════════════════════════════════════════
+       CONFIG & STATE
+    ══════════════════════════════════════════ */
+    const SHEET_ID = "1rjsZHYtcGUDn9o1Zq2HxWGxZ9ugHK3k0M3-5LCQJWj0";
+const SHEET_GID = "0";
+const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
+
+/* ตัวเลข = ลำดับคอลัมน์ (เริ่มที่ 0), array = ชื่อหัวคอลัมน์ที่ยอมรับ
+   B=1 คำนำหน้า, C=2 ตำแหน่ง, D=3 ประเภท, E=4 เพศ, F=5 ศาสนา,
+   J=9 generation, K=10 สถานะ, M=12 กลุ่มภารกิจ, N=13 กลุ่มงาน จ.18, P=15 กลุ่มงานตามปฏิบัติจริง */
+const COL_NAMES = {
+    idCard: ["เลขบัตรประชาชน", "เลขที่บัตรประชาชน", "เลขประจำตัวประชาชน", "เลขบัตร ประชาชน", "เลขบัตร",
+        "รหัสประจำตัวประชาชน"
+    ],
+    prefix: 1,
+    name: ["ชื่อ-สกุล", "ชื่อ - สกุล", "ชื่อ นามสกุล", "ชื่อ-นามสกุล", "ชื่อ สกุล", "ชื่อ-สกุล (ไทย)",
+        "ชื่อ-นามสกุล (ภาษาไทย)", "ชื่อตัว-นามสกุล"
+    ],
+    firstName: ["ชื่อ", "ชื่อตัว", "ชื่อจริง"],
+    lastName: ["นามสกุล", "สกุล"],
+    pos: 2,
+    type: 3,
+    gender: 4,
+    religion: 5,
+    gen: 9,
+    status: 10,
+    mission: 12,
+    dept1: 13,
+    dept: 15,
+};
+
+/* ถ้าหัวคอลัมน์ไม่ตรงชื่อข้างบนเป๊ะ ๆ จะเดาจากคำสำคัญ (เทียบหลังตัดช่องว่าง - . ( ) ออกแล้ว) */
+const COL_FUZZY = {
+    idCard: /บัตรประชาชน|เลขบัตร|เลขประจำตัว|idcard|citizen|เลข13หลัก/,
+    name: /ชื่อ.*สกุล/,
+    firstName: /^ชื่อ(ตัว|จริง|ไทย|ภาษาไทย)?$/,
+    lastName: /^(นาม)?สกุล(ไทย|ภาษาไทย)?$/,
+};
+
+/* คำนำหน้า (ยาวก่อนสั้น) ใช้ตัดออกเวลาต้องแยก "ชื่อ-สกุล" ที่รวมกันในช่องเดียว */
+const NAME_PREFIXES = [
+    "ว่าที่ร้อยตรี", "เด็กหญิง", "เด็กชาย", "นางสาว", "น.ส.", "ด.ญ.", "ด.ช.",
+    "นาย", "นาง", "ดร.", "นพ.", "พญ.", "ทพ.", "ทญ.", "ภก.", "ภญ.",
+];
+
+function splitFullName(full) {
+    let s = full;
+    const p = NAME_PREFIXES.find(x => s.startsWith(x));
+    if (p) s = s.slice(p.length).trim();
+    const parts = s.split(" ");
+    return [parts[0] || NO_DATA, parts.slice(1).join(" ") || NO_DATA];
+}
+
+/* ลำดับตัวกรอง (ตัวบนมีผลต่อตัวเลือกของตัวล่าง) */
+const FILTER_KEYS = ["type", "mission", "dept1", "dept", "pos", "religion", "gen"];
+
+const DROPDOWN_CONFIG = [{
+    id: "ms-type",
+    key: "type",
+    ph: "ประเภทเจ้าหน้าที่"
+}, {
+    id: "ms-mission",
+    key: "mission",
+    ph: "กลุ่มภารกิจ"
+}, {
+    id: "ms-dept1",
+    key: "dept1",
+    ph: "กลุ่มงานตาม จ.18"
+}, {
+    id: "ms-dept",
+    key: "dept",
+    ph: "กลุ่มงานตามปฏิบัติจริง"
+}, {
+    id: "ms-pos",
+    key: "pos",
+    ph: "ตำแหน่ง"
+}, {
+    id: "ms-religion",
+    key: "religion",
+    ph: "ศาสนา"
+}, {
+    id: "ms-gen",
+    key: "gen",
+    ph: "Generation"
+}, ];
+
+/* กลุ่มงาน (คอลัมน์ P) ที่ไม่นับใน KPI "กลุ่มงานทั้งหมด" และไม่แยกชีทใน Excel (เป็นตำแหน่งผู้บริหาร) */
+const EXCLUDED_DEPT_GROUPS = ["ผู้อำนวยการ", "หัวหน้าภารกิจด้านทันตกรรม", "หัวหน้าภารกิจด้านอำนวยการ"];
+
+const NO_DATA = "ไม่ระบุ";
+
+let columnWarnings = [];
+let allData = [],
+    filteredData = [],
+    deptView = "top10",
+    posView = "top10";
+const charts = {};
+
+/* ══════════════════════════════════════════
+   COLORS & FIXED ORDERS
+══════════════════════════════════════════ */
+const PALETTE = [
+    "#185FA5", "#1D9E75", "#BA7517", "#D4537E",
+    "#534AB7", "#5DCAA5", "#F0997B", "#1D7A8C", "#E5A020", "#6B48C0",
+];
+const TYPE_COLORS = {
+    "ข้าราชการ": "#185FA5",
+    "พนักงานกระทรวงสาธารณสุข": "#1D9E75",
+    "ลูกจ้างชั่วคราว": "#BA7517",
+    "ลูกจ้างรายคาบ": "#D4537E",
+    "พนักงานราชการ": "#534AB7",
+    "ลูกจ้างประจำ": "#5DCAA5",
+    "ลูกจ้างรายวัน": "#F0997B",
+};
+const RELIGION_COLORS = {
+    "อิสลาม": "#1D7A8C",
+    "พุทธ": "#E5A020",
+    "คริสต์": "#6B48C0",
+    [NO_DATA]: "#9898a8"
+};
+const GEN_COLORS = {
+    "Silent Gen": "#8D6E63",
+    "Baby Boomer": "#BA7517",
+    "Gen X": "#1D9E75",
+    "Gen Y": "#185FA5",
+    "Gen Z": "#D4537E",
+    "Gen Alpha": "#F0997B",
+    [NO_DATA]: "#9898a8",
+};
+
+const TYPE_ORDER = [
+    "ข้าราชการ", "ลูกจ้างประจำ", "พนักงานราชการ", "พนักงานกระทรวงสาธารณสุข",
+    "ลูกจ้างชั่วคราว", "ลูกจ้างรายคาบ", "ลูกจ้างรายวัน", "intearm 68", "intearm 69",
+];
+const GEN_ORDER = ["Silent Gen", "Baby Boomer", "Gen X", "Gen Y", "Gen Z", "Gen Alpha"];
+
+/* เรียง [label, count] ตามลำดับที่กำหนด; ที่ไม่อยู่ในลำดับคงลำดับเดิม และ "ไม่ระบุ" อยู่ท้ายสุดเสมอ */
+function orderEntries(entries, order) {
+    const map = new Map(entries);
+    const ordered = [];
+    order.forEach(k => {
+        if (map.has(k)) {
+            ordered.push([k, map.get(k)]);
+            map.delete(k);
         }
-        .export-btn-confirm { background: #1D9E75; color: #fff; }
-        .export-btn-confirm:hover { background: #17835f; }
-        .export-btn-cancel { background: #f0f0f0; color: #333; }
-        .export-btn-cancel:hover { background: #e2e2e2; }
-
-        /* ── Filters bar: ช่องกรองเป็นกริด 4 คอลัมน์ (7 ตัวกรอง) ปุ่มรีเซ็ต/ดาวน์โหลดแยกกลุ่มไม่เบียดตัวกรอง ── */
-        .filters-bar {
-            display: flex; flex-wrap: wrap; align-items: flex-start;
-            gap: 16px; justify-content: space-between;
+    });
+    entries.forEach(([k, v]) => {
+        if (map.has(k) && k !== NO_DATA) {
+            ordered.push([k, v]);
+            map.delete(k);
         }
-        .filters-fields { display: flex; align-items: flex-start; gap: 10px; flex: 1 1 640px; min-width: 0; }
-        .filter-dropdowns {
-            display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr));
-            gap: 10px; flex: 1; min-width: 0;
+    });
+    if (map.has(NO_DATA)) ordered.push([NO_DATA, map.get(NO_DATA)]);
+    return ordered;
+}
+
+/* ══════════════════════════════════════════
+   UTILITIES
+══════════════════════════════════════════ */
+function clean(s) {
+    return (s || "")
+        .replace(/^\uFEFF/, "")
+        .replace(/[\u200B-\u200D\u00A0]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+/* CSV parser เต็มรูปแบบ: รองรับเครื่องหมาย " ซ้อน ("") และการขึ้นบรรทัดใหม่ภายในช่อง */
+function parseCSV(text) {
+    const rows = [];
+    let row = [],
+        cur = "",
+        inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+            if (c !== '"') cur += c;
+            else if (text[i + 1] === '"') {
+                cur += '"';
+                i++;
+            } else inQuotes = false;
+        } else if (c === '"') {
+            inQuotes = true;
+        } else if (c === ",") {
+            row.push(cur);
+            cur = "";
+        } else if (c === "\n" || c === "\r") {
+            if (c === "\r" && text[i + 1] === "\n") i++;
+            row.push(cur);
+            rows.push(row);
+            row = [];
+            cur = "";
+        } else {
+            cur += c;
         }
-        .filters-actions { display: flex; gap: 10px; flex: 0 0 auto; align-self: flex-start; }
-        .filter-dropdowns .ms-wrap { max-width: none; }
-        .filter-dropdowns .ms-wrap .ms-btn { width: 100%; box-sizing: border-box; }
-        .filter-dropdowns .ms-wrap .ms-panel { min-width: 260px; }
-        .filter-dropdowns .ms-wrap .ms-option-label { white-space: normal; line-height: 1.35; }
-        @media (max-width: 900px) {
-            .filter-dropdowns { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+    }
+    if (cur || row.length) {
+        row.push(cur);
+        rows.push(row);
+    }
+    return rows;
+}
+
+const colorOf = (map, label, i) => map[label] || PALETTE[i % PALETTE.length];
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const fmt = n => n.toLocaleString("th-TH");
+const killChart = id => {
+    if (charts[id]) {
+        charts[id].destroy();
+        delete charts[id];
+    }
+};
+const escHtml = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g,
+    "&quot;");
+
+/* ค่าที่ไม่ซ้ำของคอลัมน์ เรียงตามภาษาไทย */
+const uniqueSorted = (arr, key) => [...new Set(arr.map(d => d[key]))].sort((a, b) => a.localeCompare(b, "th"));
+
+/* นับจำนวนต่อค่า เรียงมาก → น้อย */
+function countBy(arr, key) {
+    const m = {};
+    for (const row of arr) m[row[key]] = (m[row[key]] || 0) + 1;
+    return Object.entries(m).sort((a, b) => b[1] - a[1]);
+}
+
+function normalizeGen(g) {
+    const m = g.match(/^(?:gen\s*)?(x|y|z|alpha|silent)(?:\s*gen)?$/i);
+    if (!m) return g;
+    const k = m[1].toLowerCase();
+    return k === "silent" ? "Silent Gen" : k === "alpha" ? "Gen Alpha" : `Gen ${k.toUpperCase()}`;
+}
+
+/* ══════════════════════════════════════════
+   FETCH & PARSE
+══════════════════════════════════════════ */
+async function loadSheetData() {
+    document.getElementById("loadingOverlay").style.display = "flex";
+    document.getElementById("errorBox").style.display = "none";
+
+    try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 15000);
+        let resp;
+        try {
+            resp = await fetch(CSV_URL, {
+                signal: ctrl.signal,
+                cache: "no-cache"
+            });
+        } finally {
+            clearTimeout(timer);
         }
-    </style>
-</head>
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
 
-<body>
+        const rows = parseCSV((await resp.text()).replace(/^\uFEFF/, ""));
 
-    <!-- Loading overlay -->
-    <div id="loadingOverlay">
-        <div class="spinner"></div>
-        <div class="loading-text">กำลังโหลดข้อมูล…</div>
-    </div>
-
-    <!-- Header -->
-    <header class="site-header">
-        <div class="header-inner">
-            <a href="homepage.html" style="text-decoration:none;color:inherit;display:contents;">
-                <div class="logo-block">
-                    <img src="image/logo/logo-โรงพยาบาลปัตตานี.png" width="50" height="50" alt="โรงพยาบาลปัตตานี">
-                    <div class="logo-text">
-                        <h1>กลุ่มงานทรัพยากรบุคคล</h1>
-                        <p>โรงพยาบาลปัตตานี</p>
-                    </div>
-                </div>
-            </a>
-
-            <nav class="main-nav">
-                <a href="homepage.html">หน้าแรก</a>
-                <div class="nav-dropdown">
-                    <a href="#">โครงสร้าง <span class="chevron"></span></a>
-                    <div class="dropdown-menu">
-                        <a href="hospital.html">โครงสร้างโรงพยาบาลปัตตานี</a>
-                        <a href="administrator.html">โครงสร้างภารกิจอำนวยการ</a>
-                        <a href="hrm.html">โครงสร้างกลุ่มงานทรัพยากรบุคคล</a>
-                    </div>
-                </div>
-                <a href="personnel.html" class="active">ข้อมูลบุคลากร</a>
-                <a href="form.html">เอกสารต่าง ๆ</a>
-                <a href="news.html">ข่าวประกาศ</a>
-            </nav>
-
-            <div class="header-status">
-                <div class="status-top">เวลาทำการ</div>
-                <div class="status-row">
-                    <div class="status-dot"></div>
-                    <span class="status-label">จันทร์ – ศุกร์ &nbsp; 08:30 – 16:30 น.</span>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Banner -->
-    <section class="hero">
-        <div class="hero-bg"><img src="image/benner.JPG" alt=""></div>
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <div class="logos">
-                <div class="logo-circle"><img src="image/logo/logo-กระทรวงสาธารณสุข.png" alt="กระทรวงสาธารณสุข"></div>
-                <div class="logo-sep"></div>
-                <div class="logo-circle"><img src="image/logo/logo-โรงพยาบาลปัตตานี.png" alt="โรงพยาบาลปัตตานี"></div>
-            </div>
-            <div class="eyebrow">
-                <span class="ew-line"></span>
-                <span class="ew-dot"></span>
-                <span class="ew-dot" style="opacity:.35;width:3px;height:3px"></span>
-                <span class="ew-dot" style="opacity:.35;width:3px;height:3px"></span>
-                <span class="ew-line r"></span>
-            </div>
-            <div class="hero-text">
-                <div class="hero-title-th">ข้อมูลบุคลากร</div>
-                <div class="hero-title-en">PERSONNEL INFORMATION</div>
-            </div>
-            <div class="foot-orn">
-                <span class="fdash" style="width:36px"></span>
-                <span class="fdiamond"></span>
-                <span class="fdash" style="width:10px"></span>
-                <span class="fdiamond" style="opacity:.25;width:3px;height:3px"></span>
-                <span class="fdash" style="width:10px"></span>
-                <span class="fdiamond"></span>
-                <span class="fdash" style="width:36px"></span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main content -->
-    <div class="wrap">
-
-        <!-- Error box -->
-        <div id="errorBox">
-            <strong>⚠️ ไม่สามารถโหลดข้อมูลจาก Google Sheets ได้</strong>
-            <span id="errorMsg"></span><br><br>
-            <button class="refresh-btn" onclick="loadSheetData()">↻ โหลดใหม่</button>
-        </div>
-
-        <!-- Filters -->
-        <div class="filters-bar">
-            <div class="filters-fields">
-                <span class="filter-label">กรอง :</span>
-                <div class="filter-dropdowns">
-                    <div id="ms-type"     class="ms-wrap"></div>
-                    <div id="ms-mission"  class="ms-wrap"></div>
-                    <div id="ms-dept1"    class="ms-wrap"></div>
-                    <div id="ms-dept"     class="ms-wrap"></div>
-                    <div id="ms-pos"      class="ms-wrap"></div>
-                    <div id="ms-religion" class="ms-wrap"></div>
-                    <div id="ms-gen"      class="ms-wrap"></div>
-                </div>
-            </div>
-            <div class="filters-actions">
-                <button class="filter-reset" onclick="resetFilters()">รีเซ็ต</button>
-                <button class="filter-reset" id="exportExcelBtn" onclick="openExportModal()"
-                        style="background:#1D9E75;border-color:#1D9E75;color:#fff;">⬇ ดาวน์โหลด Excel</button>
-            </div>
-        </div>
-
-        <!-- KPI cards -->
-        <div class="kpi-row" id="kpiRow"></div>
-
-        <!-- Charts row: type / generation / religion -->
-        <div class="charts-grid-3">
-            <div class="chart-card">
-                <div class="chart-title"><span class="chart-title-dot" style="background:var(--blue)"></span>ประเภทเจ้าหน้าที่</div>
-                <div style="height:190px"><canvas id="donutType"></canvas></div>
-                <div id="legendType" class="legend-wrap"></div>
-            </div>
-            <div class="chart-card">
-                <div class="chart-title"><span class="chart-title-dot" style="background:var(--purple)"></span>Generation</div>
-                <div style="height:190px"><canvas id="donutGen"></canvas></div>
-                <div id="legendGen" class="legend-wrap"></div>
-            </div>
-            <div class="chart-card">
-                <div class="chart-title"><span class="chart-title-dot" style="background:var(--teal)"></span>ศาสนา</div>
-                <div style="height:190px"><canvas id="donutReligion"></canvas></div>
-                <div id="legendReligion" class="legend-wrap"></div>
-            </div>
-        </div>
-
-        <!-- Department bar chart -->
-        <div class="bar-section">
-            <div class="bar-section-header">
-                <div class="chart-title" style="margin:0">
-                    <span class="chart-title-dot" style="background:var(--purple)"></span>จำนวนบุคลากรแต่ละกลุ่มงาน
-                </div>
-                <div class="bar-tab-row">
-                    <button class="bar-tab active" onclick="setDeptView('top10', this)">10 อันดับแรก</button>
-                    <button class="bar-tab"        onclick="setDeptView('all', this)">ทั้งหมด</button>
-                </div>
-            </div>
-            <div id="deptBars" class="hbar-list"></div>
-        </div>
-
-        <!-- Position bar chart -->
-        <div class="bar-section">
-            <div class="bar-section-header">
-                <div class="chart-title" style="margin:0">
-                    <span class="chart-title-dot" style="background:var(--amber)"></span>จำนวนบุคลากรแต่ละตำแหน่ง
-                </div>
-                <div class="bar-tab-row">
-                    <button class="bar-tab active" onclick="setPosView('top10', this)">10 อันดับแรก</button>
-                    <button class="bar-tab"        onclick="setPosView('all', this)">ทั้งหมด</button>
-                </div>
-            </div>
-            <div id="posBars" class="hbar-list"></div>
-        </div>
-
-    </div><!-- /.wrap -->
-
-    <!-- Export field selection modal -->
-    <div id="exportModalOverlay" class="export-modal-overlay" onclick="if (event.target === this) closeExportModal()">
-        <div class="export-modal">
-            <div class="export-modal-title">เลือกข้อมูลที่ต้องการดึงออก</div>
-            <div class="export-modal-body">
-            <div id="exportWarn"></div>
-            <div class="export-modal-toolbar">
-                <button type="button" onclick="exportSetAll(true)">เลือกทั้งหมด</button>
-                <button type="button" onclick="exportSetAll(false)">ล้างทั้งหมด</button>
-            </div>
-            <div id="exportFieldList" class="export-field-list"></div>
-            <div class="export-split-wrap">
-                <label class="export-split-label">แยกชีทตาม</label>
-                <div id="exportSplitOptions" class="export-split-options"></div>
-            </div>
-            <div class="export-pos-wrap">
-                <label class="export-split-label">เลือกตำแหน่งที่ต้องการ <span id="exportPosCount"></span></label>
-                <div class="export-pos-tools">
-                    <input type="text" id="exportPosSearch" placeholder="ค้นหาตำแหน่ง…" autocomplete="off">
-                    <button type="button" onclick="exportPosSetAll(true)">เลือกทั้งหมด</button>
-                    <button type="button" onclick="exportPosSetAll(false)">ล้าง</button>
-                </div>
-                <div id="exportTypeSummary" class="export-type-summary"></div>
-                <div id="exportPosList" class="export-pos-list"></div>
-            </div>
-            <div class="export-passcode-wrap">
-                <label for="exportPasscode" class="export-passcode-label">กรุณาใส่รหัสก่อนดาวน์โหลด</label>
-                <input type="password" id="exportPasscode" class="export-passcode-input" placeholder="รหัส" autocomplete="off">
-            </div>
-            </div><!-- /.export-modal-body -->
-            <div class="export-modal-actions">
-                <button type="button" class="export-btn-confirm" onclick="confirmExport()">ดาวน์โหลด Excel</button>
-                <button type="button" class="export-btn-cancel"  onclick="closeExportModal()">ยกเลิก</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="footer"></div>
-
-    <script>
-        /* ══════════════════════════════════════════
-           CONFIG & STATE
-        ══════════════════════════════════════════ */
-        const SHEET_ID  = "1rjsZHYtcGUDn9o1Zq2HxWGxZ9ugHK3k0M3-5LCQJWj0";
-        const SHEET_GID = "0";
-        const CSV_URL   = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
-
-        /* ตัวเลข = ลำดับคอลัมน์ (เริ่มที่ 0), array = ชื่อหัวคอลัมน์ที่ยอมรับ
-           B=1 คำนำหน้า, C=2 ตำแหน่ง, D=3 ประเภท, E=4 เพศ, F=5 ศาสนา,
-           J=9 generation, K=10 สถานะ, M=12 กลุ่มภารกิจ, N=13 กลุ่มงาน จ.18, P=15 กลุ่มงานตามปฏิบัติจริง */
-        const COL_NAMES = {
-            idCard:    ["เลขบัตรประชาชน", "เลขที่บัตรประชาชน", "เลขประจำตัวประชาชน", "เลขบัตร ประชาชน", "เลขบัตร", "รหัสประจำตัวประชาชน"],
-            prefix:    1,
-            name:      ["ชื่อ-สกุล", "ชื่อ - สกุล", "ชื่อ นามสกุล", "ชื่อ-นามสกุล", "ชื่อ สกุล", "ชื่อ-สกุล (ไทย)", "ชื่อ-นามสกุล (ภาษาไทย)", "ชื่อตัว-นามสกุล"],
-            firstName: ["ชื่อ", "ชื่อตัว", "ชื่อจริง"],
-            lastName:  ["นามสกุล", "สกุล"],
-            pos:       2,
-            type:      3,
-            gender:    4,
-            religion:  5,
-            gen:       9,
-            status:    10,
-            mission:   12,
-            dept1:     13,
-            dept:      15,
-        };
-
-        /* ถ้าหัวคอลัมน์ไม่ตรงชื่อข้างบนเป๊ะ ๆ จะเดาจากคำสำคัญ (เทียบหลังตัดช่องว่าง - . ( ) ออกแล้ว) */
-        const COL_FUZZY = {
-            idCard:    /บัตรประชาชน|เลขบัตร|เลขประจำตัว|idcard|citizen|เลข13หลัก/,
-            name:      /ชื่อ.*สกุล/,
-            firstName: /^ชื่อ(ตัว|จริง|ไทย|ภาษาไทย)?$/,
-            lastName:  /^(นาม)?สกุล(ไทย|ภาษาไทย)?$/,
-        };
-
-        /* คำนำหน้า (ยาวก่อนสั้น) ใช้ตัดออกเวลาต้องแยก "ชื่อ-สกุล" ที่รวมกันในช่องเดียว */
-        const NAME_PREFIXES = [
-            "ว่าที่ร้อยตรี", "เด็กหญิง", "เด็กชาย", "นางสาว", "น.ส.", "ด.ญ.", "ด.ช.",
-            "นาย", "นาง", "ดร.", "นพ.", "พญ.", "ทพ.", "ทญ.", "ภก.", "ภญ.",
-        ];
-
-        function splitFullName(full) {
-            let s = full;
-            const p = NAME_PREFIXES.find(x => s.startsWith(x));
-            if (p) s = s.slice(p.length).trim();
-            const parts = s.split(" ");
-            return [parts[0] || NO_DATA, parts.slice(1).join(" ") || NO_DATA];
-        }
-
-        /* ลำดับตัวกรอง (ตัวบนมีผลต่อตัวเลือกของตัวล่าง) */
-        const FILTER_KEYS = ["type", "mission", "dept1", "dept", "pos", "religion", "gen"];
-
-        const DROPDOWN_CONFIG = [
-            { id: "ms-type",     key: "type",     ph: "ประเภทเจ้าหน้าที่" },
-            { id: "ms-mission",  key: "mission",  ph: "กลุ่มภารกิจ" },
-            { id: "ms-dept1",    key: "dept1",    ph: "กลุ่มงานตาม จ.18" },
-            { id: "ms-dept",     key: "dept",     ph: "กลุ่มงานตามปฏิบัติจริง" },
-            { id: "ms-pos",      key: "pos",      ph: "ตำแหน่ง" },
-            { id: "ms-religion", key: "religion", ph: "ศาสนา" },
-            { id: "ms-gen",      key: "gen",      ph: "Generation" },
-        ];
-
-        /* กลุ่มงาน (คอลัมน์ P) ที่ไม่นับใน KPI "กลุ่มงานทั้งหมด" และไม่แยกชีทใน Excel (เป็นตำแหน่งผู้บริหาร) */
-        const EXCLUDED_DEPT_GROUPS = ["ผู้อำนวยการ", "หัวหน้าภารกิจด้านทันตกรรม", "หัวหน้าภารกิจด้านอำนวยการ"];
-
-        const NO_DATA = "ไม่ระบุ";
-
-        let columnWarnings = [];
-        let allData = [], filteredData = [], deptView = "top10", posView = "top10";
-        const charts = {};
-
-        /* ══════════════════════════════════════════
-           COLORS & FIXED ORDERS
-        ══════════════════════════════════════════ */
-        const PALETTE = [
-            "#185FA5", "#1D9E75", "#BA7517", "#D4537E",
-            "#534AB7", "#5DCAA5", "#F0997B", "#1D7A8C", "#E5A020", "#6B48C0",
-        ];
-        const TYPE_COLORS = {
-            "ข้าราชการ": "#185FA5", "พนักงานกระทรวงสาธารณสุข": "#1D9E75", "ลูกจ้างชั่วคราว": "#BA7517",
-            "ลูกจ้างรายคาบ": "#D4537E", "พนักงานราชการ": "#534AB7", "ลูกจ้างประจำ": "#5DCAA5", "ลูกจ้างรายวัน": "#F0997B",
-        };
-        const RELIGION_COLORS = { "อิสลาม": "#1D7A8C", "พุทธ": "#E5A020", "คริสต์": "#6B48C0", [NO_DATA]: "#9898a8" };
-        const GEN_COLORS = {
-            "Silent Gen": "#8D6E63", "Baby Boomer": "#BA7517", "Gen X": "#1D9E75", "Gen Y": "#185FA5",
-            "Gen Z": "#D4537E", "Gen Alpha": "#F0997B", [NO_DATA]: "#9898a8",
-        };
-
-        const TYPE_ORDER = [
-            "ข้าราชการ", "ลูกจ้างประจำ", "พนักงานราชการ", "พนักงานกระทรวงสาธารณสุข",
-            "ลูกจ้างชั่วคราว", "ลูกจ้างรายคาบ", "ลูกจ้างรายวัน", "intearm 68", "intearm 69",
-        ];
-        const GEN_ORDER = ["Silent Gen", "Baby Boomer", "Gen X", "Gen Y", "Gen Z", "Gen Alpha"];
-
-        /* เรียง [label, count] ตามลำดับที่กำหนด; ที่ไม่อยู่ในลำดับคงลำดับเดิม และ "ไม่ระบุ" อยู่ท้ายสุดเสมอ */
-        function orderEntries(entries, order) {
-            const map = new Map(entries);
-            const ordered = [];
-            order.forEach(k => { if (map.has(k)) { ordered.push([k, map.get(k)]); map.delete(k); } });
-            entries.forEach(([k, v]) => { if (map.has(k) && k !== NO_DATA) { ordered.push([k, v]); map.delete(k); } });
-            if (map.has(NO_DATA)) ordered.push([NO_DATA, map.get(NO_DATA)]);
-            return ordered;
-        }
-
-        /* ══════════════════════════════════════════
-           UTILITIES
-        ══════════════════════════════════════════ */
-        function clean(s) {
-            return (s || "")
-                .replace(/^\uFEFF/, "")
-                .replace(/[\u200B-\u200D\u00A0]/g, "")
-                .replace(/\s+/g, " ")
-                .trim();
-        }
-
-        /* CSV parser เต็มรูปแบบ: รองรับเครื่องหมาย " ซ้อน ("") และการขึ้นบรรทัดใหม่ภายในช่อง */
-        function parseCSV(text) {
-            const rows = [];
-            let row = [], cur = "", inQuotes = false;
-            for (let i = 0; i < text.length; i++) {
-                const c = text[i];
-                if (inQuotes) {
-                    if (c !== '"')               cur += c;
-                    else if (text[i + 1] === '"') { cur += '"'; i++; }
-                    else                          inQuotes = false;
-                } else if (c === '"') {
-                    inQuotes = true;
-                } else if (c === ",") {
-                    row.push(cur); cur = "";
-                } else if (c === "\n" || c === "\r") {
-                    if (c === "\r" && text[i + 1] === "\n") i++;
-                    row.push(cur); rows.push(row); row = []; cur = "";
-                } else {
-                    cur += c;
-                }
+        /* หาแถวหัวตาราง (ดูเฉพาะ 5 แถวแรก) */
+        let headerIdx = -1,
+            headers = [];
+        for (let i = 0; i < Math.min(5, rows.length); i++) {
+            const h = rows[i].map(clean);
+            if (h.some(x => x === "ตำแหน่ง" || x === "กลุ่มงาน จ.18")) {
+                headerIdx = i;
+                headers = h;
+                break;
             }
-            if (cur || row.length) { row.push(cur); rows.push(row); }
-            return rows;
         }
+        if (headerIdx === -1) throw new Error("ไม่พบ header row กรุณาตรวจสอบ Google Sheets");
 
-        const colorOf   = (map, label, i) => map[label] || PALETTE[i % PALETTE.length];
-        const pct       = (a, b) => b ? Math.round(a / b * 100) : 0;
-        const fmt       = n => n.toLocaleString("th-TH");
-        const killChart = id => { if (charts[id]) { charts[id].destroy(); delete charts[id]; } };
-        const escHtml   = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-        /* ค่าที่ไม่ซ้ำของคอลัมน์ เรียงตามภาษาไทย */
-        const uniqueSorted = (arr, key) =>
-            [...new Set(arr.map(d => d[key]))].sort((a, b) => a.localeCompare(b, "th"));
-
-        /* นับจำนวนต่อค่า เรียงมาก → น้อย */
-        function countBy(arr, key) {
-            const m = {};
-            for (const row of arr) m[row[key]] = (m[row[key]] || 0) + 1;
-            return Object.entries(m).sort((a, b) => b[1] - a[1]);
-        }
-
-        function normalizeGen(g) {
-            const m = g.match(/^(?:gen\s*)?(x|y|z|alpha|silent)(?:\s*gen)?$/i);
-            if (!m) return g;
-            const k = m[1].toLowerCase();
-            return k === "silent" ? "Silent Gen" : k === "alpha" ? "Gen Alpha" : `Gen ${k.toUpperCase()}`;
-        }
-
-        /* ══════════════════════════════════════════
-           FETCH & PARSE
-        ══════════════════════════════════════════ */
-        async function loadSheetData() {
-            document.getElementById("loadingOverlay").style.display = "flex";
-            document.getElementById("errorBox").style.display = "none";
-
-            try {
-                const ctrl  = new AbortController();
-                const timer = setTimeout(() => ctrl.abort(), 15000);
-                let resp;
-                try {
-                    resp = await fetch(CSV_URL, { signal: ctrl.signal, cache: "no-cache" });
-                } finally {
-                    clearTimeout(timer);
-                }
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-
-                const rows = parseCSV((await resp.text()).replace(/^\uFEFF/, ""));
-
-                /* หาแถวหัวตาราง (ดูเฉพาะ 5 แถวแรก) */
-                let headerIdx = -1, headers = [];
-                for (let i = 0; i < Math.min(5, rows.length); i++) {
-                    const h = rows[i].map(clean);
-                    if (h.some(x => x === "ตำแหน่ง" || x === "กลุ่มงาน จ.18")) { headerIdx = i; headers = h; break; }
-                }
-                if (headerIdx === -1) throw new Error("ไม่พบ header row กรุณาตรวจสอบ Google Sheets");
-
-                /* จับคู่คอลัมน์ */
-                const norm = s => clean(s).toLowerCase().replace(/[\s\-–—()（）.]/g, "");
-                const idx = {};
-                const used = new Set();
-                Object.entries(COL_NAMES).forEach(([key, col]) => {
-                    if (typeof col === "number") { idx[key] = col; used.add(col); }
-                });
-                /* ฟิลด์ที่จับจากชื่อหัวคอลัมน์: ตรงเป๊ะก่อน ไม่เจอค่อยเดาจากคำสำคัญ (ไม่ซ้ำคอลัมน์ที่ถูกใช้แล้ว) */
-                ["idCard", "name", "firstName", "lastName"].forEach(key => {
-                    let i = headers.findIndex((h, n) => !used.has(n) && COL_NAMES[key].some(c => norm(h) === norm(c)));
-                    if (i === -1) i = headers.findIndex((h, n) => !used.has(n) && COL_FUZZY[key].test(norm(h)));
-                    if (i !== -1) { idx[key] = i; used.add(i); }
-                });
-                console.log("[personnel] หัวตารางในชีท:", headers);
-                console.log("[personnel] คอลัมน์ที่จับคู่ได้:", idx);
-
-                const noName = idx.name === undefined && (idx.firstName === undefined || idx.lastName === undefined);
-                columnWarnings = [
-                    ...(idx.idCard === undefined ? ["idCard"] : []),
-                    ...(noName ? ["firstName", "lastName"] : []),
-                ];
-                if (columnWarnings.length) console.warn("[personnel] ไม่พบคอลัมน์:", columnWarnings);
-
-                const getCol = (cols, key) =>
-                    typeof idx[key] === "number" ? (clean(cols[idx[key]]) || NO_DATA) : NO_DATA;
-
-                allData = rows
-                    .slice(headerIdx + 1)
-                    .filter(cols => cols.some(c => c.trim()))
-                    .map(cols => {
-                        let firstName = getCol(cols, "firstName");
-                        let lastName  = getCol(cols, "lastName");
-                        let name = getCol(cols, "name");
-                        if (name === NO_DATA) {
-                            const combined = [firstName, lastName].filter(v => v !== NO_DATA).join(" ");
-                            if (combined) name = combined;
-                        } else if (firstName === NO_DATA && lastName === NO_DATA) {
-                            /* ชีทมีแต่ช่อง "ชื่อ-สกุล" รวมกัน → แยกเป็นชื่อ / นามสกุลให้ */
-                            [firstName, lastName] = splitFullName(name);
-                        }
-                        return {
-                            idCard:   getCol(cols, "idCard"),
-                            prefix:   getCol(cols, "prefix"),
-                            firstName, lastName, name,
-                            pos:      getCol(cols, "pos"),
-                            dept1:    getCol(cols, "dept1"),
-                            dept:     getCol(cols, "dept"),
-                            mission:  getCol(cols, "mission"),
-                            status:   getCol(cols, "status"),
-                            type:     getCol(cols, "type"),
-                            religion: getCol(cols, "religion"),
-                            gender:   getCol(cols, "gender"),
-                            gen:      normalizeGen(getCol(cols, "gen")),
-                        };
-                    });
-
-                if (!allData.length) throw new Error("ไม่พบข้อมูล กรุณาตรวจสอบชื่อคอลัมน์");
-
-                document.getElementById("loadingOverlay").style.display = "none";
-                initAllDropdowns();
-
-            } catch (err) {
-                document.getElementById("loadingOverlay").style.display = "none";
-                const msg = err.name === "AbortError" ? "หมดเวลาเชื่อมต่อ กรุณาลองใหม่" : err.message;
-                document.getElementById("errorBox").style.display = "block";
-                const box = document.getElementById("errorMsg");
-                box.textContent = "";
-                box.append(document.createElement("br"));
-                const b = document.createElement("b");
-                b.textContent = "ข้อผิดพลาด:";
-                box.append(b, " " + msg);
-                console.error(err);
+        /* จับคู่คอลัมน์ */
+        const norm = s => clean(s).toLowerCase().replace(/[\s\-–—()（）.]/g, "");
+        const idx = {};
+        const used = new Set();
+        Object.entries(COL_NAMES).forEach(([key, col]) => {
+            if (typeof col === "number") {
+                idx[key] = col;
+                used.add(col);
             }
-        }
+        });
+        /* ฟิลด์ที่จับจากชื่อหัวคอลัมน์: ตรงเป๊ะก่อน ไม่เจอค่อยเดาจากคำสำคัญ (ไม่ซ้ำคอลัมน์ที่ถูกใช้แล้ว) */
+        ["idCard", "name", "firstName", "lastName"].forEach(key => {
+            let i = headers.findIndex((h, n) => !used.has(n) && COL_NAMES[key].some(c => norm(h) === norm(
+                c)));
+            if (i === -1) i = headers.findIndex((h, n) => !used.has(n) && COL_FUZZY[key].test(norm(h)));
+            if (i !== -1) {
+                idx[key] = i;
+                used.add(i);
+            }
+        });
+        console.log("[personnel] หัวตารางในชีท:", headers);
+        console.log("[personnel] คอลัมน์ที่จับคู่ได้:", idx);
 
-        /* ══════════════════════════════════════════
-           MULTI-SELECT DROPDOWN
-        ══════════════════════════════════════════ */
-        const msRegistry = {};
+        const noName = idx.name === undefined && (idx.firstName === undefined || idx.lastName === undefined);
+        columnWarnings = [
+            ...(idx.idCard === undefined ? ["idCard"] : []),
+            ...(noName ? ["firstName", "lastName"] : []),
+        ];
+        if (columnWarnings.length) console.warn("[personnel] ไม่พบคอลัมน์:", columnWarnings);
 
-        function buildDropdown(wrapEl, key, placeholder, options) {
-            const id = `msd-${key}`;
-            wrapEl.innerHTML = `
+        const getCol = (cols, key) =>
+            typeof idx[key] === "number" ? (clean(cols[idx[key]]) || NO_DATA) : NO_DATA;
+
+        allData = rows
+            .slice(headerIdx + 1)
+            .filter(cols => cols.some(c => c.trim()))
+            .map(cols => {
+                let firstName = getCol(cols, "firstName");
+                let lastName = getCol(cols, "lastName");
+                let name = getCol(cols, "name");
+                if (name === NO_DATA) {
+                    const combined = [firstName, lastName].filter(v => v !== NO_DATA).join(" ");
+                    if (combined) name = combined;
+                } else if (firstName === NO_DATA && lastName === NO_DATA) {
+                    /* ชีทมีแต่ช่อง "ชื่อ-สกุล" รวมกัน → แยกเป็นชื่อ / นามสกุลให้ */
+                    [firstName, lastName] = splitFullName(name);
+                }
+                return {
+                    idCard: getCol(cols, "idCard"),
+                    prefix: getCol(cols, "prefix"),
+                    firstName,
+                    lastName,
+                    name,
+                    pos: getCol(cols, "pos"),
+                    dept1: getCol(cols, "dept1"),
+                    dept: getCol(cols, "dept"),
+                    mission: getCol(cols, "mission"),
+                    status: getCol(cols, "status"),
+                    type: getCol(cols, "type"),
+                    religion: getCol(cols, "religion"),
+                    gender: getCol(cols, "gender"),
+                    gen: normalizeGen(getCol(cols, "gen")),
+                };
+            });
+
+        if (!allData.length) throw new Error("ไม่พบข้อมูล กรุณาตรวจสอบชื่อคอลัมน์");
+
+        document.getElementById("loadingOverlay").style.display = "none";
+        initAllDropdowns();
+
+    } catch (err) {
+        document.getElementById("loadingOverlay").style.display = "none";
+        const msg = err.name === "AbortError" ? "หมดเวลาเชื่อมต่อ กรุณาลองใหม่" : err.message;
+        document.getElementById("errorBox").style.display = "block";
+        const box = document.getElementById("errorMsg");
+        box.textContent = "";
+        box.append(document.createElement("br"));
+        const b = document.createElement("b");
+        b.textContent = "ข้อผิดพลาด:";
+        box.append(b, " " + msg);
+        console.error(err);
+    }
+}
+
+/* ══════════════════════════════════════════
+   MULTI-SELECT DROPDOWN
+══════════════════════════════════════════ */
+const msRegistry = {};
+
+function buildDropdown(wrapEl, key, placeholder, options) {
+    const id = `msd-${key}`;
+    wrapEl.innerHTML = `
                 <div class="ms-btn" id="${id}-btn" tabindex="0">
                     <span class="ms-btn-label placeholder" id="${id}-label">${escHtml(placeholder)}</span>
                     <span class="ms-badge"       id="${id}-badge"></span>
@@ -603,351 +940,427 @@
                     </div>
                 </div>`;
 
-            msRegistry[key] = {
-                el: wrapEl, id, placeholder,
-                selectedSet: new Set(),
-                pendingSet:  new Set(),
-                options:     [...options],
-            };
+    msRegistry[key] = {
+        el: wrapEl,
+        id,
+        placeholder,
+        selectedSet: new Set(),
+        pendingSet: new Set(),
+        options: [...options],
+    };
 
-            renderOptionList(key, options);
+    renderOptionList(key, options);
 
-            const btn    = document.getElementById(`${id}-btn`);
-            const panel  = document.getElementById(`${id}-panel`);
-            const search = document.getElementById(`${id}-search`);
-            const list   = document.getElementById(`${id}-list`);
-            const actions = { selectAll: msSelectAll, clear: msClearPending, confirm: msConfirm, cancel: msCancelPending };
+    const btn = document.getElementById(`${id}-btn`);
+    const panel = document.getElementById(`${id}-panel`);
+    const search = document.getElementById(`${id}-search`);
+    const list = document.getElementById(`${id}-list`);
+    const actions = {
+        selectAll: msSelectAll,
+        clear: msClearPending,
+        confirm: msConfirm,
+        cancel: msCancelPending
+    };
 
-            btn.addEventListener("click",   e => { e.stopPropagation(); msToggle(key); });
-            btn.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); msToggle(key); } });
-            panel.addEventListener("click", e => {
-                e.stopPropagation();
-                const act = e.target.closest("[data-action]")?.dataset.action;
-                if (act) actions[act](key);
-            });
-            list.addEventListener("change", e => {
-                const label = e.target.closest(".ms-option");
-                if (label) msPendingToggle(key, label.dataset.val, e.target.checked, label);
-            });
-            search.addEventListener("input",   () => msSearch(key, search.value));
-            search.addEventListener("keydown", e => e.stopPropagation());
+    btn.addEventListener("click", e => {
+        e.stopPropagation();
+        msToggle(key);
+    });
+    btn.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            msToggle(key);
         }
+    });
+    panel.addEventListener("click", e => {
+        e.stopPropagation();
+        const act = e.target.closest("[data-action]")?.dataset.action;
+        if (act) actions[act](key);
+    });
+    list.addEventListener("change", e => {
+        const label = e.target.closest(".ms-option");
+        if (label) msPendingToggle(key, label.dataset.val, e.target.checked, label);
+    });
+    search.addEventListener("input", () => msSearch(key, search.value));
+    search.addEventListener("keydown", e => e.stopPropagation());
+}
 
-        function renderOptionList(key, options) {
-            const { id, pendingSet } = msRegistry[key];
-            const list = document.getElementById(`${id}-list`);
-            if (!options.length) { list.innerHTML = `<div class="ms-no-results">ไม่มีตัวเลือก</div>`; return; }
-            list.innerHTML = options.map(opt => {
-                const checked = pendingSet.has(opt);
-                return `<label class="ms-option${checked ? " checked" : ""}" data-val="${escHtml(opt)}">
+function renderOptionList(key, options) {
+    const {
+        id,
+        pendingSet
+    } = msRegistry[key];
+    const list = document.getElementById(`${id}-list`);
+    if (!options.length) {
+        list.innerHTML = `<div class="ms-no-results">ไม่มีตัวเลือก</div>`;
+        return;
+    }
+    list.innerHTML = options.map(opt => {
+        const checked = pendingSet.has(opt);
+        return `<label class="ms-option${checked ? " checked" : ""}" data-val="${escHtml(opt)}">
                     <input type="checkbox" ${checked ? "checked" : ""}>
                     <span class="ms-option-label" title="${escHtml(opt)}">${escHtml(opt)}</span>
                 </label>`;
-            }).join("");
-        }
+    }).join("");
+}
 
-        function msPendingToggle(key, val, checked, labelEl) {
-            msRegistry[key].pendingSet[checked ? "add" : "delete"](val);
-            labelEl.classList.toggle("checked", checked);
-            updatePendingDot(key);
-        }
+function msPendingToggle(key, val, checked, labelEl) {
+    msRegistry[key].pendingSet[checked ? "add" : "delete"](val);
+    labelEl.classList.toggle("checked", checked);
+    updatePendingDot(key);
+}
 
-        function updatePendingDot(key) {
-            const { id, selectedSet, pendingSet } = msRegistry[key];
-            const diff = [...pendingSet].some(v => !selectedSet.has(v)) ||
-                         [...selectedSet].some(v => !pendingSet.has(v));
-            document.getElementById(`${id}-dot`).classList.toggle("show", diff);
-        }
+function updatePendingDot(key) {
+    const {
+        id,
+        selectedSet,
+        pendingSet
+    } = msRegistry[key];
+    const diff = [...pendingSet].some(v => !selectedSet.has(v)) || [...selectedSet].some(v => !pendingSet.has(v));
+    document.getElementById(`${id}-dot`).classList.toggle("show", diff);
+}
 
-        /* เมื่อกด "ตกลง" ที่ตัวกรองใด ให้สร้างตัวเลือกของตัวกรองที่อยู่ถัดลงไปใหม่ */
-        const REBUILD_ON_CONFIRM = {
-            type:    () => rebuildDependents(),
-            mission: () => rebuildDept1Chain(),
-            dept1:   () => rebuildDeptChain(),
-            dept:    () => rebuildPos(),
-        };
+/* เมื่อกด "ตกลง" ที่ตัวกรองใด ให้สร้างตัวเลือกของตัวกรองที่อยู่ถัดลงไปใหม่ */
+const REBUILD_ON_CONFIRM = {
+    type: () => rebuildDependents(),
+    mission: () => rebuildDept1Chain(),
+    dept1: () => rebuildDeptChain(),
+    dept: () => rebuildPos(),
+};
 
-        function msConfirm(key) {
-            const reg = msRegistry[key];
-            reg.selectedSet = new Set(reg.pendingSet);
-            document.getElementById(`${reg.id}-dot`).classList.remove("show");
-            updateBtnLabel(key);
-            msCloseAll();
-            REBUILD_ON_CONFIRM[key]?.();
-            applyFilters();
-        }
+function msConfirm(key) {
+    const reg = msRegistry[key];
+    reg.selectedSet = new Set(reg.pendingSet);
+    document.getElementById(`${reg.id}-dot`).classList.remove("show");
+    updateBtnLabel(key);
+    msCloseAll();
+    REBUILD_ON_CONFIRM[key]?.();
+    applyFilters();
+}
 
-        function msCancelPending(key) {
-            const reg = msRegistry[key];
+function msCancelPending(key) {
+    const reg = msRegistry[key];
+    reg.pendingSet = new Set(reg.selectedSet);
+    renderOptionList(key, reg.options);
+    document.getElementById(`${reg.id}-dot`).classList.remove("show");
+    msCloseAll();
+}
+
+function msClearPending(key) {
+    const reg = msRegistry[key];
+    const search = document.getElementById(`${reg.id}-search`);
+    reg.pendingSet.clear();
+    document.getElementById(`${reg.id}-list`).querySelectorAll(".ms-option").forEach(el => {
+        el.classList.remove("checked");
+        const cb = el.querySelector("input");
+        if (cb) cb.checked = false;
+    });
+    if (search) {
+        search.value = "";
+        msSearch(key, "");
+    }
+    updatePendingDot(key);
+}
+
+function msSelectAll(key) {
+    const reg = msRegistry[key];
+    document.getElementById(`${reg.id}-list`).querySelectorAll(".ms-option:not(.hidden)").forEach(el => {
+        reg.pendingSet.add(el.dataset.val);
+        el.classList.add("checked");
+        const cb = el.querySelector("input");
+        if (cb) cb.checked = true;
+    });
+    updatePendingDot(key);
+}
+
+function updateBtnLabel(key) {
+    const {
+        id,
+        placeholder,
+        selectedSet
+    } = msRegistry[key];
+    const badge = document.getElementById(`${id}-badge`);
+    const label = document.getElementById(`${id}-label`);
+    const n = selectedSet.size;
+    if (n === 0) {
+        label.textContent = placeholder;
+        label.classList.add("placeholder");
+        badge.textContent = "";
+        badge.classList.remove("show");
+    } else {
+        label.textContent = n === 1 ? [...selectedSet][0] : `${n} รายการ`;
+        label.classList.remove("placeholder");
+        badge.textContent = n;
+        badge.classList.add("show");
+    }
+}
+
+function msToggle(key) {
+    const reg = msRegistry[key];
+    const isOpen = reg.el.classList.contains("open");
+    msCloseAll();
+    if (isOpen) return;
+    reg.pendingSet = new Set(reg.selectedSet);
+    renderOptionList(key, reg.options);
+    document.getElementById(`${reg.id}-dot`).classList.remove("show");
+    reg.el.classList.add("open");
+    document.getElementById(`${reg.id}-btn`).classList.add("open");
+    setTimeout(() => document.getElementById(`${reg.id}-search`).focus(), 50);
+}
+
+function msCloseAll() {
+    Object.entries(msRegistry).forEach(([key, reg]) => {
+        if (reg.el.classList.contains("open")) {
             reg.pendingSet = new Set(reg.selectedSet);
             renderOptionList(key, reg.options);
             document.getElementById(`${reg.id}-dot`).classList.remove("show");
-            msCloseAll();
         }
+        reg.el.classList.remove("open");
+        document.getElementById(`${reg.id}-btn`)?.classList.remove("open");
+    });
+}
 
-        function msClearPending(key) {
-            const reg    = msRegistry[key];
-            const search = document.getElementById(`${reg.id}-search`);
-            reg.pendingSet.clear();
-            document.getElementById(`${reg.id}-list`).querySelectorAll(".ms-option").forEach(el => {
-                el.classList.remove("checked");
-                const cb = el.querySelector("input");
-                if (cb) cb.checked = false;
-            });
-            if (search) { search.value = ""; msSearch(key, ""); }
-            updatePendingDot(key);
+document.addEventListener("click", msCloseAll);
+
+function msSearch(key, q) {
+    const list = document.getElementById(`${msRegistry[key].id}-list`);
+    const lq = q.trim().toLowerCase();
+    let anyVisible = false;
+
+    list.querySelectorAll(".ms-option").forEach(el => {
+        const match = !lq || (el.dataset.val || "").toLowerCase().includes(lq);
+        el.classList.toggle("hidden", !match);
+        if (match) anyVisible = true;
+    });
+
+    let noRes = list.querySelector(".ms-no-results-q");
+    if (anyVisible) {
+        noRes?.remove();
+    } else {
+        if (!noRes) {
+            noRes = document.createElement("div");
+            noRes.className = "ms-no-results ms-no-results-q";
+            list.appendChild(noRes);
         }
+        noRes.textContent = `ไม่พบ "${q}"`;
+    }
+}
 
-        function msSelectAll(key) {
-            const reg = msRegistry[key];
-            document.getElementById(`${reg.id}-list`).querySelectorAll(".ms-option:not(.hidden)").forEach(el => {
-                reg.pendingSet.add(el.dataset.val);
-                el.classList.add("checked");
-                const cb = el.querySelector("input");
-                if (cb) cb.checked = true;
-            });
-            updatePendingDot(key);
-        }
+/* ══════════════════════════════════════════
+   DROPDOWN INIT & DEPENDENTS
+══════════════════════════════════════════ */
+function initAllDropdowns() {
+    DROPDOWN_CONFIG.forEach(({
+        id,
+        key,
+        ph
+    }) => {
+        buildDropdown(document.getElementById(id), key, ph, uniqueSorted(allData, key));
+    });
+    applyFilters();
+}
 
-        function updateBtnLabel(key) {
-            const { id, placeholder, selectedSet } = msRegistry[key];
-            const badge = document.getElementById(`${id}-badge`);
-            const label = document.getElementById(`${id}-label`);
-            const n = selectedSet.size;
-            if (n === 0) {
-                label.textContent = placeholder;
-                label.classList.add("placeholder");
-                badge.textContent = "";
-                badge.classList.remove("show");
-            } else {
-                label.textContent = n === 1 ? [...selectedSet][0] : `${n} รายการ`;
-                label.classList.remove("placeholder");
-                badge.textContent = n;
-                badge.classList.add("show");
-            }
-        }
+/* ข้อมูลที่ผ่านตัวกรองทุกตัวที่อยู่ "เหนือ" stopKey */
+function getPoolForKey(stopKey) {
+    return FILTER_KEYS.slice(0, FILTER_KEYS.indexOf(stopKey)).reduce((pool, k) => {
+        const sel = msRegistry[k]?.selectedSet;
+        return sel?.size ? pool.filter(d => sel.has(d[k])) : pool;
+    }, allData);
+}
 
-        function msToggle(key) {
-            const reg    = msRegistry[key];
-            const isOpen = reg.el.classList.contains("open");
-            msCloseAll();
-            if (isOpen) return;
-            reg.pendingSet = new Set(reg.selectedSet);
-            renderOptionList(key, reg.options);
-            document.getElementById(`${reg.id}-dot`).classList.remove("show");
-            reg.el.classList.add("open");
-            document.getElementById(`${reg.id}-btn`).classList.add("open");
-            setTimeout(() => document.getElementById(`${reg.id}-search`).focus(), 50);
-        }
+function rebuildDropdown(key, options) {
+    const reg = msRegistry[key];
+    if (!reg) return;
+    reg.options = [...options];
+    reg.selectedSet = new Set([...reg.selectedSet].filter(v => options.includes(v)));
+    reg.pendingSet = new Set(reg.selectedSet);
+    renderOptionList(key, options);
+    updateBtnLabel(key);
+}
 
-        function msCloseAll() {
-            Object.entries(msRegistry).forEach(([key, reg]) => {
-                if (reg.el.classList.contains("open")) {
-                    reg.pendingSet = new Set(reg.selectedSet);
-                    renderOptionList(key, reg.options);
-                    document.getElementById(`${reg.id}-dot`).classList.remove("show");
-                }
-                reg.el.classList.remove("open");
-                document.getElementById(`${reg.id}-btn`)?.classList.remove("open");
-            });
-        }
+const rebuildKey = key => rebuildDropdown(key, uniqueSorted(getPoolForKey(key), key));
 
-        document.addEventListener("click", msCloseAll);
+function rebuildDependents() {
+    rebuildKey("mission");
+    rebuildDept1Chain();
+}
 
-        function msSearch(key, q) {
-            const list = document.getElementById(`${msRegistry[key].id}-list`);
-            const lq   = q.trim().toLowerCase();
-            let anyVisible = false;
+function rebuildDept1Chain() {
+    rebuildKey("dept1");
+    rebuildDeptChain();
+}
 
-            list.querySelectorAll(".ms-option").forEach(el => {
-                const match = !lq || (el.dataset.val || "").toLowerCase().includes(lq);
-                el.classList.toggle("hidden", !match);
-                if (match) anyVisible = true;
-            });
+function rebuildDeptChain() {
+    rebuildKey("dept");
+    rebuildPos();
+}
 
-            let noRes = list.querySelector(".ms-no-results-q");
-            if (anyVisible) {
-                noRes?.remove();
-            } else {
-                if (!noRes) {
-                    noRes = document.createElement("div");
-                    noRes.className = "ms-no-results ms-no-results-q";
-                    list.appendChild(noRes);
-                }
-                noRes.textContent = `ไม่พบ "${q}"`;
-            }
-        }
+function rebuildPos() {
+    rebuildKey("pos");
+}
 
-        /* ══════════════════════════════════════════
-           DROPDOWN INIT & DEPENDENTS
-        ══════════════════════════════════════════ */
-        function initAllDropdowns() {
-            DROPDOWN_CONFIG.forEach(({ id, key, ph }) => {
-                buildDropdown(document.getElementById(id), key, ph, uniqueSorted(allData, key));
-            });
-            applyFilters();
-        }
+/* ══════════════════════════════════════════
+   FILTER & RENDER
+══════════════════════════════════════════ */
+function applyFilters() {
+    filteredData = allData.filter(d =>
+        FILTER_KEYS.every(k => {
+            const sel = msRegistry[k]?.selectedSet;
+            return !sel?.size || sel.has(d[k]);
+        })
+    );
+    renderAll();
+}
 
-        /* ข้อมูลที่ผ่านตัวกรองทุกตัวที่อยู่ "เหนือ" stopKey */
-        function getPoolForKey(stopKey) {
-            return FILTER_KEYS.slice(0, FILTER_KEYS.indexOf(stopKey)).reduce((pool, k) => {
-                const sel = msRegistry[k]?.selectedSet;
-                return sel?.size ? pool.filter(d => sel.has(d[k])) : pool;
-            }, allData);
-        }
+/* สร้างตัวกรองใหม่ทั้งหมด = ล้างค่าที่เลือกทุกตัว */
+function resetFilters() {
+    initAllDropdowns();
+}
 
-        function rebuildDropdown(key, options) {
-            const reg = msRegistry[key];
-            if (!reg) return;
-            reg.options     = [...options];
-            reg.selectedSet = new Set([...reg.selectedSet].filter(v => options.includes(v)));
-            reg.pendingSet  = new Set(reg.selectedSet);
-            renderOptionList(key, options);
-            updateBtnLabel(key);
-        }
+function renderAll() {
+    renderKPI();
+    renderDonut("donutType", "legendType", orderEntries(countBy(filteredData, "type"), TYPE_ORDER), TYPE_COLORS);
+    renderDonut("donutGen", "legendGen", orderEntries(countBy(filteredData, "gen"), GEN_ORDER), GEN_COLORS);
+    renderDonut("donutReligion", "legendReligion", countBy(filteredData, "religion"), RELIGION_COLORS);
+    renderDeptBars();
+    renderPosBars();
+}
 
-        const rebuildKey = key => rebuildDropdown(key, uniqueSorted(getPoolForKey(key), key));
+const ICON_PEOPLE =
+    '<path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>';
+const ICON_HOME = '<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>';
+const ICON_SWAP = '<path d="M9.01 14H2v2h7.01v3L13 15l-3.99-4v3zm5.98-1v-3H22V8h-7.01V5L11 9l3.99 4z"/>';
+const ICON_PERSON = '<path d="M12 2a5 5 0 100 10 5 5 0 000-10zm0 12c-3.31 0-6 1.79-6 4v2h12v-2c0-2.21-2.69-4-6-4z"/>';
 
-        function rebuildDependents() { rebuildKey("mission"); rebuildDept1Chain(); }
-        function rebuildDept1Chain() { rebuildKey("dept1");   rebuildDeptChain(); }
-        function rebuildDeptChain()  { rebuildKey("dept");    rebuildPos(); }
-        function rebuildPos()        { rebuildKey("pos"); }
+function renderKPI() {
+    const has = (d, s) => d.status.includes(s);
+    const count = fn => filteredData.filter(fn).length;
 
-        /* ══════════════════════════════════════════
-           FILTER & RENDER
-        ══════════════════════════════════════════ */
-        function applyFilters() {
-            filteredData = allData.filter(d =>
-                FILTER_KEYS.every(k => {
-                    const sel = msRegistry[k]?.selectedSet;
-                    return !sel?.size || sel.has(d[k]);
-                })
-            );
-            renderAll();
-        }
+    const total = filteredData.length;
+    const male = count(d => d.gender === "ชาย");
+    const female = count(d => d.gender === "หญิง");
+    const comeHelp = count(d => has(d, "มาช่วย"));
+    const goHelp = count(d => has(d, "ไปช่วย"));
+    const studyLeave = count(d => has(d, "ลาศึกษา"));
+    const excludeHelpStudy = count(d => !has(d, "ไปช่วย") && !has(d, "ลาศึกษา"));
+    const excludeIncomingHelp = count(d => !has(d, "มาช่วย"));
 
-        /* สร้างตัวกรองใหม่ทั้งหมด = ล้างค่าที่เลือกทุกตัว */
-        function resetFilters() { initAllDropdowns(); }
+    const deptTotal = new Set(
+        filteredData.map(d => d.dept).filter(v => v !== NO_DATA && !EXCLUDED_DEPT_GROUPS.includes(v))
+    ).size;
 
-        function renderAll() {
-            renderKPI();
-            renderDonut("donutType",     "legendType",     orderEntries(countBy(filteredData, "type"), TYPE_ORDER), TYPE_COLORS);
-            renderDonut("donutGen",      "legendGen",      orderEntries(countBy(filteredData, "gen"),  GEN_ORDER),  GEN_COLORS);
-            renderDonut("donutReligion", "legendReligion", countBy(filteredData, "religion"), RELIGION_COLORS);
-            renderDeptBars();
-            renderPosBars();
-        }
+    const trio = (a, b, c) =>
+        `<span style="color:#1D9E75">${fmt(a)}</span> / <span style="color:#DC2626">${fmt(b)}</span> / <span style="color:#534AB7">${fmt(c)}</span>`;
 
-        const ICON_PEOPLE = '<path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>';
-        const ICON_HOME   = '<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>';
-        const ICON_SWAP   = '<path d="M9.01 14H2v2h7.01v3L13 15l-3.99-4v3zm5.98-1v-3H22V8h-7.01V5L11 9l3.99 4z"/>';
-        const ICON_PERSON = '<path d="M12 2a5 5 0 100 10 5 5 0 000-10zm0 12c-3.31 0-6 1.79-6 4v2h12v-2c0-2.21-2.69-4-6-4z"/>';
+    document.getElementById("kpiRow").innerHTML = [
+        kpi("k-blue", "บุคลากรทั้งหมด (รวม ตัดมาช่วย ตัดไปช่วยและลาศึกษา)", total, ICON_PEOPLE),
+        kpi("k-blue", "บุคลากรตามปฏิบัติจริง (รวมตัดมาช่วย) (ไม่รวมตัดไปช่วยและลาศึกษา)", excludeHelpStudy,
+            ICON_PEOPLE),
+        kpi("k-blue", "บุคลากรตาม จ.18", excludeIncomingHelp, ICON_PEOPLE),
+        kpi("k-purple", "กลุ่มงานทั้งหมด", deptTotal, ICON_HOME),
+        kpi("k-amber", "มาช่วย / ไปช่วย / ลาศึกษา", trio(comeHelp, goHelp, studyLeave), ICON_SWAP),
+        kpi("k-teal", "เพศหญิง / เพศชาย",
+            `<span style="color:#D4537E">${fmt(female)}</span> / <span style="color:var(--blue)">${fmt(male)}</span>`,
+            ICON_PERSON),
+    ].join("");
+}
 
-        function renderKPI() {
-            const has   = (d, s) => d.status.includes(s);
-            const count = fn => filteredData.filter(fn).length;
-
-            const total          = filteredData.length;
-            const male           = count(d => d.gender === "ชาย");
-            const female         = count(d => d.gender === "หญิง");
-            const comeHelp       = count(d => has(d, "มาช่วย"));
-            const goHelp         = count(d => has(d, "ไปช่วย"));
-            const studyLeave     = count(d => has(d, "ลาศึกษา"));
-            const excludeHelpStudy    = count(d => !has(d, "ไปช่วย") && !has(d, "ลาศึกษา"));
-            const excludeIncomingHelp = count(d => !has(d, "มาช่วย"));
-
-            const deptTotal = new Set(
-                filteredData.map(d => d.dept).filter(v => v !== NO_DATA && !EXCLUDED_DEPT_GROUPS.includes(v))
-            ).size;
-
-            const trio = (a, b, c) =>
-                `<span style="color:#1D9E75">${fmt(a)}</span> / <span style="color:#DC2626">${fmt(b)}</span> / <span style="color:#534AB7">${fmt(c)}</span>`;
-
-            document.getElementById("kpiRow").innerHTML = [
-                kpi("k-blue",   "บุคลากรทั้งหมด (รวม ตัดมาช่วย ตัดไปช่วยและลาศึกษา)", total, ICON_PEOPLE),
-                kpi("k-blue",   "บุคลากรตามปฏิบัติจริง (รวมตัดมาช่วย) (ไม่รวมตัดไปช่วยและลาศึกษา)", excludeHelpStudy, ICON_PEOPLE),
-                kpi("k-blue",   "บุคลากรตาม จ.18", excludeIncomingHelp, ICON_PEOPLE),
-                kpi("k-purple", "กลุ่มงานทั้งหมด", deptTotal, ICON_HOME),
-                kpi("k-amber",  "มาช่วย / ไปช่วย / ลาศึกษา", trio(comeHelp, goHelp, studyLeave), ICON_SWAP),
-                kpi("k-teal",   "เพศหญิง / เพศชาย",
-                    `<span style="color:#D4537E">${fmt(female)}</span> / <span style="color:var(--blue)">${fmt(male)}</span>`, ICON_PERSON),
-            ].join("");
-        }
-
-        function kpi(cls, label, val, icon) {
-            const display = typeof val === "number" ? fmt(val) : val;
-            return `<div class="kpi-card ${cls}">
+function kpi(cls, label, val, icon) {
+    const display = typeof val === "number" ? fmt(val) : val;
+    return `<div class="kpi-card ${cls}">
                 <div class="kpi-head">
                     <div class="kpi-icon"><svg viewBox="0 0 24 24">${icon}</svg></div>
                     <div class="kpi-label">${label}</div>
                 </div>
                 <div class="kpi-num">${display}</div>
             </div>`;
-        }
+}
 
-        function renderDonut(cid, lid, entries, cmap) {
-            killChart(cid);
-            const legend = document.getElementById(lid);
-            if (!entries.length) {
-                legend.innerHTML = "<span style='color:#aaa;font-size:13px'>ไม่มีข้อมูล</span>";
-                return;
-            }
-            const labels = entries.map(e => e[0]);
-            const colors = labels.map((l, i) => colorOf(cmap, l, i));
+function renderDonut(cid, lid, entries, cmap) {
+    killChart(cid);
+    const legend = document.getElementById(lid);
+    if (!entries.length) {
+        legend.innerHTML = "<span style='color:#aaa;font-size:13px'>ไม่มีข้อมูล</span>";
+        return;
+    }
+    const labels = entries.map(e => e[0]);
+    const colors = labels.map((l, i) => colorOf(cmap, l, i));
 
-            charts[cid] = new Chart(document.getElementById(cid), {
-                type: "doughnut",
-                data: {
-                    labels,
-                    datasets: [{ data: entries.map(e => e[1]), backgroundColor: colors, borderWidth: 2, borderColor: "#faf8f3" }],
+    charts[cid] = new Chart(document.getElementById(cid), {
+        type: "doughnut",
+        data: {
+            labels,
+            datasets: [{
+                data: entries.map(e => e[1]),
+                backgroundColor: colors,
+                borderWidth: 2,
+                borderColor: "#faf8f3"
+            }],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "60%",
+            plugins: {
+                legend: {
+                    display: false
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: "60%",
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: ctx => ` ${ctx.label}: ${fmt(ctx.raw)} คน (${pct(ctx.raw, filteredData.length)}%)`,
-                            },
-                        },
+                tooltip: {
+                    callbacks: {
+                        label: ctx =>
+                            ` ${ctx.label}: ${fmt(ctx.raw)} คน (${pct(ctx.raw, filteredData.length)}%)`,
                     },
                 },
-            });
+            },
+        },
+    });
 
-            legend.innerHTML = entries.map(([l, v], i) =>
-                `<span style="display:flex;align-items:center;gap:4px;white-space:nowrap">
+    legend.innerHTML = entries.map(([l, v], i) =>
+        `<span style="display:flex;align-items:center;gap:4px;white-space:nowrap">
                     <span style="width:10px;height:10px;border-radius:2px;background:${colors[i]};flex-shrink:0"></span>
                     ${escHtml(l)} <b>${fmt(v)}</b>
                 </span>`
-            ).join("");
-        }
+    ).join("");
+}
 
-        /* กราฟแท่งแนวนอน (กลุ่มงาน / ตำแหน่ง) */
-        function renderBars(targetId, key, view, color) {
-            let entries = countBy(filteredData, key);
-            if (view === "top10") entries = entries.slice(0, 10);
-            const max = entries[0]?.[1] || 1;
-            document.getElementById(targetId).innerHTML = entries.length
-                ? entries.map(([l, v]) => hbar(l, v, max, pct(v, filteredData.length), color)).join("")
-                : "<span style='color:#aaa;font-size:13px;padding:12px'>ไม่มีข้อมูล</span>";
-        }
+/* กราฟแท่งแนวนอน (กลุ่มงาน / ตำแหน่ง) */
+function renderBars(targetId, key, view, color) {
+    let entries = countBy(filteredData, key);
+    if (view === "top10") entries = entries.slice(0, 10);
+    const max = entries[0]?.[1] || 1;
+    document.getElementById(targetId).innerHTML = entries.length ?
+        entries.map(([l, v]) => hbar(l, v, max, pct(v, filteredData.length), color)).join("") :
+        "<span style='color:#aaa;font-size:13px;padding:12px'>ไม่มีข้อมูล</span>";
+}
 
-        function setTab(btn) {
-            btn.closest(".bar-tab-row").querySelectorAll(".bar-tab").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-        }
+function setTab(btn) {
+    btn.closest(".bar-tab-row").querySelectorAll(".bar-tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+}
 
-        function setDeptView(v, btn) { deptView = v; setTab(btn); renderDeptBars(); }
-        function setPosView(v, btn)  { posView  = v; setTab(btn); renderPosBars(); }
+function setDeptView(v, btn) {
+    deptView = v;
+    setTab(btn);
+    renderDeptBars();
+}
 
-        function renderDeptBars() { renderBars("deptBars", "dept", deptView, "#534AB7"); }
-        function renderPosBars()  { renderBars("posBars",  "pos",  posView,  "#BA7517"); }
+function setPosView(v, btn) {
+    posView = v;
+    setTab(btn);
+    renderPosBars();
+}
 
-        function hbar(label, val, max, p, color) {
-            const safe = escHtml(label);
-            return `<div class="hbar-row">
+function renderDeptBars() {
+    renderBars("deptBars", "dept", deptView, "#534AB7");
+}
+
+function renderPosBars() {
+    renderBars("posBars", "pos", posView, "#BA7517");
+}
+
+function hbar(label, val, max, p, color) {
+    const safe = escHtml(label);
+    return `<div class="hbar-row">
                 <span class="hbar-label" title="${safe}">${safe}</span>
                 <div class="hbar-track">
                     <div class="hbar-fill" style="width:${Math.round(val / max * 100)}%;background:${color}"></div>
@@ -955,265 +1368,322 @@
                 <span class="hbar-val">${fmt(val)}</span>
                 <span class="hbar-pct">${p}%</span>
             </div>`;
-        }
+}
 
-        /* ══════════════════════════════════════════
-           EXCEL EXPORT
-        ══════════════════════════════════════════ */
-        const EXPORT_HEADERS = [
-            ["idCard",    "เลขบัตรประชาชน"],
-            ["prefix",    "คำนำหน้า"],
-            ["firstName", "ชื่อ"],
-            ["lastName",  "นามสกุล"],
-            ["pos",       "ตำแหน่ง"],
-            ["type",      "ประเภทเจ้าหน้าที่"],
-            ["mission",   "กลุ่มภารกิจ"],
-            ["dept1",     "กลุ่มงานตาม จ.18"],
-            ["dept",      "กลุ่มงานตามปฏิบัติจริง"],
-            ["religion",  "ศาสนา"],
-            ["gender",    "เพศ"],
-            ["gen",       "Generation"],
-            ["status",    "สถานะ (มาช่วย/ไปช่วย/ลาศึกษา)"],
-        ];
+/* ══════════════════════════════════════════
+   EXCEL EXPORT
+══════════════════════════════════════════ */
+const EXPORT_HEADERS = [
+    ["idCard", "เลขบัตรประชาชน"],
+    ["prefix", "คำนำหน้า"],
+    ["firstName", "ชื่อ"],
+    ["lastName", "นามสกุล"],
+    ["pos", "ตำแหน่ง"],
+    ["type", "ประเภทเจ้าหน้าที่"],
+    ["mission", "กลุ่มภารกิจ"],
+    ["dept1", "กลุ่มงานตาม จ.18"],
+    ["dept", "กลุ่มงานตามปฏิบัติจริง"],
+    ["religion", "ศาสนา"],
+    ["gender", "เพศ"],
+    ["gen", "Generation"],
+    ["status", "สถานะ (มาช่วย/ไปช่วย/ลาศึกษา)"],
+];
 
-        /* ตัวเลือก "แยกชีทตาม" */
-        const SPLIT_FIELDS = [
-            { key: "pos",      label: "ตำแหน่ง" },
-            { key: "type",     label: "ประเภทเจ้าหน้าที่" },
-            { key: "mission",  label: "กลุ่มภารกิจ" },
-            { key: "dept1",    label: "กลุ่มงานตาม จ.18" },
-            { key: "dept",     label: "กลุ่มงานตามปฏิบัติจริง" },
-            { key: "religion", label: "ศาสนา" },
-            { key: "gender",   label: "เพศ" },
-            { key: "gen",      label: "Generation" },
-        ];
-        const SPLIT_ORDER_MAP = { type: TYPE_ORDER, gen: GEN_ORDER };
+/* ตัวเลือก "แยกชีทตาม" */
+const SPLIT_FIELDS = [{
+    key: "pos",
+    label: "ตำแหน่ง"
+}, {
+    key: "type",
+    label: "ประเภทเจ้าหน้าที่"
+}, {
+    key: "mission",
+    label: "กลุ่มภารกิจ"
+}, {
+    key: "dept1",
+    label: "กลุ่มงานตาม จ.18"
+}, {
+    key: "dept",
+    label: "กลุ่มงานตามปฏิบัติจริง"
+}, {
+    key: "religion",
+    label: "ศาสนา"
+}, {
+    key: "gender",
+    label: "เพศ"
+}, {
+    key: "gen",
+    label: "Generation"
+}, ];
+const SPLIT_ORDER_MAP = {
+    type: TYPE_ORDER,
+    gen: GEN_ORDER
+};
 
-        /* ค่าเริ่มต้น: ไม่เลือกฟิลด์ใดเลย (ผู้ใช้ติ๊กเอง) */
-        const exportFieldState = Object.fromEntries(EXPORT_HEADERS.map(([key]) => [key, false]));
+/* ค่าเริ่มต้น: ไม่เลือกฟิลด์ใดเลย (ผู้ใช้ติ๊กเอง) */
+const exportFieldState = Object.fromEntries(EXPORT_HEADERS.map(([key]) => [key, false]));
 
-        /* หมายเหตุ: รหัสนี้อยู่ในโค้ดฝั่งเบราว์เซอร์ ใครกด View Source ก็เห็น — ใช้กันกดพลาดได้เท่านั้น ไม่ใช่ระบบความปลอดภัย */
-        const EXPORT_PASSCODE = "hrm123456";
+/* หมายเหตุ: รหัสนี้อยู่ในโค้ดฝั่งเบราว์เซอร์ ใครกด View Source ก็เห็น — ใช้กันกดพลาดได้เท่านั้น ไม่ใช่ระบบความปลอดภัย */
+const EXPORT_PASSCODE = "hrm123456";
 
-        /* ตัวเลือกตำแหน่งในโมดัล (เริ่มต้นเลือกทุกตำแหน่งที่อยู่ในตัวกรองปัจจุบัน) */
-        const exportPosSet = new Set();
-        let exportPosOptions = [];
+/* ตัวเลือกตำแหน่งในโมดัล (เริ่มต้นเลือกทุกตำแหน่งที่อยู่ในตัวกรองปัจจุบัน) */
+const exportPosSet = new Set();
+let exportPosOptions = [];
 
-        /* นับจำนวนตามประเภทเจ้าหน้าที่ เรียงตามลำดับมาตรฐาน */
-        const typeCountsOf = arr => orderEntries(countBy(arr, "type"), TYPE_ORDER);
-        const typeText = entries => entries.map(([t, n]) => `${escHtml(t)} ${fmt(n)}`).join(" · ");
-        let exportPosTypes = {};
+/* นับจำนวนตามประเภทเจ้าหน้าที่ เรียงตามลำดับมาตรฐาน */
+const typeCountsOf = arr => orderEntries(countBy(arr, "type"), TYPE_ORDER);
+const typeText = entries => entries.map(([t, n]) => `${escHtml(t)} ${fmt(n)}`).join(" · ");
+let exportPosTypes = {};
 
-        function updateExportPosCount() {
-            document.getElementById("exportPosCount").textContent = `(เลือก ${exportPosSet.size} / ${exportPosOptions.length})`;
-            const sel = filteredData.filter(d => exportPosSet.has(d.pos));
-            document.getElementById("exportTypeSummary").innerHTML = sel.length
-                ? `รวม <b>${fmt(sel.length)}</b> คน<br>${typeCountsOf(sel).map(([t, n]) => `${escHtml(t)} <b>${fmt(n)}</b>`).join(" · ")}`
-                : "ยังไม่ได้เลือกตำแหน่ง";
-        }
+function updateExportPosCount() {
+    document.getElementById("exportPosCount").textContent = `(เลือก ${exportPosSet.size} / ${exportPosOptions.length})`;
+    const sel = filteredData.filter(d => exportPosSet.has(d.pos));
+    document.getElementById("exportTypeSummary").innerHTML = sel.length ?
+        `รวม <b>${fmt(sel.length)}</b> คน<br>${typeCountsOf(sel).map(([t, n]) => `${escHtml(t)} <b>${fmt(n)}</b>`).join(" · ")}` :
+        "ยังไม่ได้เลือกตำแหน่ง";
+}
 
-        function renderExportPosList() {
-            document.getElementById("exportPosList").innerHTML = exportPosOptions.map(([p, n]) =>
-                `<label data-val="${escHtml(p)}">
+function renderExportPosList() {
+    document.getElementById("exportPosList").innerHTML = exportPosOptions.map(([p, n]) =>
+        `<label data-val="${escHtml(p)}">
                     <input type="checkbox" ${exportPosSet.has(p) ? "checked" : ""}>
                     <span>${escHtml(p)}<small class="sub">${typeText(exportPosTypes[p] || [])}</small></span>
                     <span class="cnt">${fmt(n)}</span>
                 </label>`).join("");
-            updateExportPosCount();
-        }
+    updateExportPosCount();
+}
 
-        /* เลือก/ล้าง เฉพาะรายการที่มองเห็น (ตามช่องค้นหา) */
-        function exportPosSetAll(checked) {
-            document.querySelectorAll("#exportPosList label:not(.hidden)").forEach(l => {
-                l.querySelector("input").checked = checked;
-                exportPosSet[checked ? "add" : "delete"](l.dataset.val);
-            });
-            updateExportPosCount();
-        }
+/* เลือก/ล้าง เฉพาะรายการที่มองเห็น (ตามช่องค้นหา) */
+function exportPosSetAll(checked) {
+    document.querySelectorAll("#exportPosList label:not(.hidden)").forEach(l => {
+        l.querySelector("input").checked = checked;
+        exportPosSet[checked ? "add" : "delete"](l.dataset.val);
+    });
+    updateExportPosCount();
+}
 
-        function openExportModal() {
-            if (!filteredData.length) { alert("ไม่มีข้อมูลสำหรับส่งออก (ตามตัวกรองปัจจุบัน)"); return; }
-            exportPosOptions = countBy(filteredData, "pos");
-            exportPosTypes = {};
-            exportPosOptions.forEach(([p]) => { exportPosTypes[p] = typeCountsOf(filteredData.filter(d => d.pos === p)); });
-            exportPosSet.clear();
-            exportPosOptions.forEach(([p]) => exportPosSet.add(p));
-            document.getElementById("exportPosSearch").value = "";
-            renderExportPosList();
-            const labelOf = Object.fromEntries(EXPORT_HEADERS);
-            document.getElementById("exportWarn").innerHTML = columnWarnings.length
-                ? `<div class="export-warn">⚠️ ไม่พบคอลัมน์ในชีท: <b>${columnWarnings.map(k => labelOf[k]).join(", ")}</b><br>ตรวจชื่อหัวคอลัมน์ใน Google Sheets (ดูรายชื่อหัวตารางที่ Console กด F12)</div>`
-                : "";
-            document.getElementById("exportFieldList").innerHTML = EXPORT_HEADERS.map(([key, label]) => `
+function openExportModal() {
+    if (!filteredData.length) {
+        alert("ไม่มีข้อมูลสำหรับส่งออก (ตามตัวกรองปัจจุบัน)");
+        return;
+    }
+    exportPosOptions = countBy(filteredData, "pos");
+    exportPosTypes = {};
+    exportPosOptions.forEach(([p]) => {
+        exportPosTypes[p] = typeCountsOf(filteredData.filter(d => d.pos === p));
+    });
+    exportPosSet.clear();
+    exportPosOptions.forEach(([p]) => exportPosSet.add(p));
+    document.getElementById("exportPosSearch").value = "";
+    renderExportPosList();
+    const labelOf = Object.fromEntries(EXPORT_HEADERS);
+    document.getElementById("exportWarn").innerHTML = columnWarnings.length ?
+        `<div class="export-warn">⚠️ ไม่พบคอลัมน์ในชีท: <b>${columnWarnings.map(k => labelOf[k]).join(", ")}</b><br>ตรวจชื่อหัวคอลัมน์ใน Google Sheets (ดูรายชื่อหัวตารางที่ Console กด F12)</div>` :
+        "";
+    document.getElementById("exportFieldList").innerHTML = EXPORT_HEADERS.map(([key, label]) => `
                 <label class="export-field-opt">
                     <input type="checkbox" data-key="${key}" ${exportFieldState[key] ? "checked" : ""}>
                     <span>${label}</span>
                 </label>`).join("");
-            document.getElementById("exportSplitOptions").innerHTML = SPLIT_FIELDS.map(f => `
+    document.getElementById("exportSplitOptions").innerHTML = SPLIT_FIELDS.map(f => `
                 <label>
                     <input type="radio" name="exportSplitMode" value="${f.key}" ${f.key === "pos" ? "checked" : ""}>
                     ${f.label}
                 </label>`).join("");
-            document.getElementById("exportPasscode").value = "";
-            document.getElementById("exportModalOverlay").classList.add("show");
-        }
+    document.getElementById("exportPasscode").value = "";
+    document.getElementById("exportModalOverlay").classList.add("show");
+}
 
-        function closeExportModal() {
-            document.getElementById("exportModalOverlay").classList.remove("show");
-        }
+function closeExportModal() {
+    document.getElementById("exportModalOverlay").classList.remove("show");
+}
 
-        function exportSetAll(checked) {
-            EXPORT_HEADERS.forEach(([key]) => { exportFieldState[key] = checked; });
-            document.querySelectorAll("#exportFieldList input[type=checkbox]").forEach(cb => { cb.checked = checked; });
-        }
+function exportSetAll(checked) {
+    EXPORT_HEADERS.forEach(([key]) => {
+        exportFieldState[key] = checked;
+    });
+    document.querySelectorAll("#exportFieldList input[type=checkbox]").forEach(cb => {
+        cb.checked = checked;
+    });
+}
 
-        function confirmExport() {
-            const passcodeInput = document.getElementById("exportPasscode");
-            if (passcodeInput.value.trim() !== EXPORT_PASSCODE) {
-                alert("รหัสไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง");
-                passcodeInput.value = "";
-                passcodeInput.focus();
-                return;
-            }
-            const selectedHeaders = EXPORT_HEADERS.filter(([key]) => exportFieldState[key]);
-            if (!selectedHeaders.length) { alert("กรุณาเลือกข้อมูลอย่างน้อย 1 รายการ"); return; }
-            const rows = filteredData.filter(d => exportPosSet.has(d.pos));
-            if (!rows.length) { alert("กรุณาเลือกตำแหน่งอย่างน้อย 1 ตำแหน่ง"); return; }
-            const splitMode = document.querySelector('input[name="exportSplitMode"]:checked')?.value || "pos";
-            closeExportModal();
-            exportToExcel(selectedHeaders, splitMode, rows);
-        }
+function confirmExport() {
+    const passcodeInput = document.getElementById("exportPasscode");
+    if (passcodeInput.value.trim() !== EXPORT_PASSCODE) {
+        alert("รหัสไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง");
+        passcodeInput.value = "";
+        passcodeInput.focus();
+        return;
+    }
+    const selectedHeaders = EXPORT_HEADERS.filter(([key]) => exportFieldState[key]);
+    if (!selectedHeaders.length) {
+        alert("กรุณาเลือกข้อมูลอย่างน้อย 1 รายการ");
+        return;
+    }
+    const rows = filteredData.filter(d => exportPosSet.has(d.pos));
+    if (!rows.length) {
+        alert("กรุณาเลือกตำแหน่งอย่างน้อย 1 ตำแหน่ง");
+        return;
+    }
+    const splitMode = document.querySelector('input[name="exportSplitMode"]:checked')?.value || "pos";
+    closeExportModal();
+    exportToExcel(selectedHeaders, splitMode, rows);
+}
 
-        /* ชื่อชีท Excel: ยาวไม่เกิน 31 ตัว, ห้ามมี \ / ? * [ ] :, ห้ามซ้ำ (ไม่สนตัวพิมพ์เล็ก/ใหญ่) */
-        function sanitizeSheetName(name, usedNames) {
-            const base = (name || NO_DATA).replace(/[\\/?*\[\]:]/g, "_").trim().slice(0, 31) || NO_DATA;
-            let final = base, n = 1;
-            while (usedNames.has(final.toLowerCase())) {
-                const suffix = `(${n++})`;
-                final = base.slice(0, 31 - suffix.length) + suffix;
-            }
-            usedNames.add(final.toLowerCase());
-            return final;
-        }
+/* ชื่อชีท Excel: ยาวไม่เกิน 31 ตัว, ห้ามมี \ / ? * [ ] :, ห้ามซ้ำ (ไม่สนตัวพิมพ์เล็ก/ใหญ่) */
+function sanitizeSheetName(name, usedNames) {
+    const base = (name || NO_DATA).replace(/[\\/?*\[\]:]/g, "_").trim().slice(0, 31) || NO_DATA;
+    let final = base,
+        n = 1;
+    while (usedNames.has(final.toLowerCase())) {
+        const suffix = `(${n++})`;
+        final = base.slice(0, 31 - suffix.length) + suffix;
+    }
+    usedNames.add(final.toLowerCase());
+    return final;
+}
 
-        function buildSheetFromRows(rows, headers) {
-            const headerRow = headers.map(([, label]) => label);
-            const dataRows  = rows.map(r => headers.map(([key]) => r[key] || NO_DATA));
-            const ws = XLSX.utils.aoa_to_sheet([headerRow, ...dataRows]);
-            ws["!cols"] = headerRow.map(h => ({ wch: Math.max(16, h.length + 4) }));
-            return ws;
-        }
+function buildSheetFromRows(rows, headers) {
+    const headerRow = headers.map(([, label]) => label);
+    const dataRows = rows.map(r => headers.map(([key]) => r[key] || NO_DATA));
+    const ws = XLSX.utils.aoa_to_sheet([headerRow, ...dataRows]);
+    ws["!cols"] = headerRow.map(h => ({
+        wch: Math.max(16, h.length + 4)
+    }));
+    return ws;
+}
 
-        function exportToExcel(headers, splitKey, rows) {
-            const btn = document.getElementById("exportExcelBtn");
-            const originalLabel = btn.textContent;
-            btn.disabled = true;
-            btn.textContent = "กำลังสร้างไฟล์…";
+function exportToExcel(headers, splitKey, rows) {
+    const btn = document.getElementById("exportExcelBtn");
+    const originalLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "กำลังสร้างไฟล์…";
 
-            try {
-                const fieldMeta = SPLIT_FIELDS.find(f => f.key === splitKey) || SPLIT_FIELDS[0];
-                const key0 = fieldMeta.key;
+    try {
+        const fieldMeta = SPLIT_FIELDS.find(f => f.key === splitKey) || SPLIT_FIELDS[0];
+        const key0 = fieldMeta.key;
 
-                /* จัดกลุ่มตามฟิลด์ที่เลือก — ถ้าแยกตามกลุ่มงานตามปฏิบัติจริง จะไม่รวม EXCLUDED_DEPT_GROUPS */
-                const groups = {};
-                rows.forEach(d => {
-                    if (key0 === "dept" && EXCLUDED_DEPT_GROUPS.includes(d[key0])) return;
-                    (groups[d[key0]] = groups[d[key0]] || []).push(d);
-                });
-
-                const groupKeys = SPLIT_ORDER_MAP[key0]
-                    ? orderEntries(Object.entries(groups).map(([k, v]) => [k, v.length]), SPLIT_ORDER_MAP[key0]).map(([k]) => k)
-                    : Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
-
-                const wb = XLSX.utils.book_new();
-                const usedNames = new Set();
-
-                /* ชีทสรุป */
-                const summaryRows = [[fieldMeta.label, "จำนวนบุคลากร"]];
-                groupKeys.forEach(k => summaryRows.push([k, groups[k].length]));
-                const groupedTotal = groupKeys.reduce((s, k) => s + groups[k].length, 0);
-                summaryRows.push([key0 === "dept" ? "รวมทั้งหมด (ไม่รวมตำแหน่งผู้บริหาร)" : "รวมทั้งหมด", groupedTotal]);
-
-                /* จำนวนแยกตามประเภทเจ้าหน้าที่ (เฉพาะตำแหน่งที่เลือก) */
-                summaryRows.push([]);
-                summaryRows.push(["ประเภทเจ้าหน้าที่ (ตำแหน่งที่เลือก)", "จำนวนบุคลากร"]);
-                typeCountsOf(rows).forEach(([t, n]) => summaryRows.push([t, n]));
-
-                /* สัดส่วน intearm 69 ต่อข้าราชการ (%) — เฉพาะตอนแยกตามประเภทเจ้าหน้าที่ */
-                if (key0 === "type") {
-                    const civil = groups["ข้าราชการ"]?.length || 0;
-                    const intearm69 = groups["intearm 69"]?.length || 0;
-                    summaryRows.push([]);
-                    summaryRows.push(["สัดส่วน intearm 69 ต่อข้าราชการ (%)", `${civil ? (intearm69 / civil * 100).toFixed(2) : "0.00"}%`]);
-                }
-
-                const summarySheet = XLSX.utils.aoa_to_sheet(summaryRows);
-                summarySheet["!cols"] = [{ wch: 40 }, { wch: 16 }];
-                XLSX.utils.book_append_sheet(wb, summarySheet, sanitizeSheetName("สรุป", usedNames));
-
-                /* ชีทสรุป ตำแหน่ง × ประเภทเจ้าหน้าที่ (นับเฉพาะตำแหน่งที่เลือก) */
-                const typeKeys = orderEntries(countBy(rows, "type"), TYPE_ORDER).map(([k]) => k);
-                const posCounts = countBy(rows, "pos");
-                const matrix = {};
-                rows.forEach(d => {
-                    const m = (matrix[d.pos] = matrix[d.pos] || {});
-                    m[d.type] = (m[d.type] || 0) + 1;
-                });
-                const crossRows = [["ตำแหน่ง", ...typeKeys, "รวม"]];
-                posCounts.forEach(([p, n]) => crossRows.push([p, ...typeKeys.map(t => matrix[p][t] || 0), n]));
-                crossRows.push(["รวมทั้งหมด", ...typeKeys.map(t => rows.filter(d => d.type === t).length), rows.length]);
-                const crossSheet = XLSX.utils.aoa_to_sheet(crossRows);
-                crossSheet["!cols"] = [{ wch: 40 }, ...typeKeys.map(() => ({ wch: 18 })), { wch: 12 }];
-                XLSX.utils.book_append_sheet(wb, crossSheet, sanitizeSheetName("ตำแหน่งแยกประเภท", usedNames));
-
-                /* ชีทข้อมูลทั้งหมด (ตามตัวกรองปัจจุบัน) */
-                XLSX.utils.book_append_sheet(wb, buildSheetFromRows(rows, headers), sanitizeSheetName("ข้อมูลทั้งหมด", usedNames));
-
-                /* ชีทแยกตามฟิลด์ที่เลือก */
-                groupKeys.forEach(k => {
-                    XLSX.utils.book_append_sheet(wb, buildSheetFromRows(groups[k], headers), sanitizeSheetName(k, usedNames));
-                });
-
-                const dateStr = new Date().toLocaleDateString("th-TH").replace(/\//g, "-");
-                XLSX.writeFile(wb, `ข้อมูลบุคลากร_${dateStr}.xlsx`);
-            } catch (err) {
-                console.error(err);
-                alert("เกิดข้อผิดพลาดขณะสร้างไฟล์ Excel: " + err.message);
-            } finally {
-                btn.disabled = false;
-                btn.textContent = originalLabel;
-            }
-        }
-
-        /* ══════════════════════════════════════════
-           KICK-OFF
-        ══════════════════════════════════════════ */
-        document.getElementById("exportFieldList").addEventListener("change", e => {
-            const key = e.target.dataset.key;
-            if (key) exportFieldState[key] = e.target.checked;
+        /* จัดกลุ่มตามฟิลด์ที่เลือก — ถ้าแยกตามกลุ่มงานตามปฏิบัติจริง จะไม่รวม EXCLUDED_DEPT_GROUPS */
+        const groups = {};
+        rows.forEach(d => {
+            if (key0 === "dept" && EXCLUDED_DEPT_GROUPS.includes(d[key0])) return;
+            (groups[d[key0]] = groups[d[key0]] || []).push(d);
         });
 
-        document.getElementById("exportPosList").addEventListener("change", e => {
-            const label = e.target.closest("label");
-            if (!label) return;
-            exportPosSet[e.target.checked ? "add" : "delete"](label.dataset.val);
-            updateExportPosCount();
+        const groupKeys = SPLIT_ORDER_MAP[key0] ?
+            orderEntries(Object.entries(groups).map(([k, v]) => [k, v.length]), SPLIT_ORDER_MAP[key0]).map(([k]) => k) :
+            Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
+
+        const wb = XLSX.utils.book_new();
+        const usedNames = new Set();
+
+        /* ชีทสรุป */
+        const summaryRows = [
+            [fieldMeta.label, "จำนวนบุคลากร"]
+        ];
+        groupKeys.forEach(k => summaryRows.push([k, groups[k].length]));
+        const groupedTotal = groupKeys.reduce((s, k) => s + groups[k].length, 0);
+        summaryRows.push([key0 === "dept" ? "รวมทั้งหมด (ไม่รวมตำแหน่งผู้บริหาร)" : "รวมทั้งหมด", groupedTotal]);
+
+        /* จำนวนแยกตามประเภทเจ้าหน้าที่ (เฉพาะตำแหน่งที่เลือก) */
+        summaryRows.push([]);
+        summaryRows.push(["ประเภทเจ้าหน้าที่ (ตำแหน่งที่เลือก)", "จำนวนบุคลากร"]);
+        typeCountsOf(rows).forEach(([t, n]) => summaryRows.push([t, n]));
+
+        /* สัดส่วน intearm 69 ต่อข้าราชการ (%) — เฉพาะตอนแยกตามประเภทเจ้าหน้าที่ */
+        if (key0 === "type") {
+            const civil = groups["ข้าราชการ"]?.length || 0;
+            const intearm69 = groups["intearm 69"]?.length || 0;
+            summaryRows.push([]);
+            summaryRows.push(["สัดส่วน intearm 69 ต่อข้าราชการ (%)",
+                `${civil ? (intearm69 / civil * 100).toFixed(2) : "0.00"}%`
+            ]);
+        }
+
+        const summarySheet = XLSX.utils.aoa_to_sheet(summaryRows);
+        summarySheet["!cols"] = [{
+            wch: 40
+        }, {
+            wch: 16
+        }];
+        XLSX.utils.book_append_sheet(wb, summarySheet, sanitizeSheetName("สรุป", usedNames));
+
+        /* ชีทสรุป ตำแหน่ง × ประเภทเจ้าหน้าที่ (นับเฉพาะตำแหน่งที่เลือก) */
+        const typeKeys = orderEntries(countBy(rows, "type"), TYPE_ORDER).map(([k]) => k);
+        const posCounts = countBy(rows, "pos");
+        const matrix = {};
+        rows.forEach(d => {
+            const m = (matrix[d.pos] = matrix[d.pos] || {});
+            m[d.type] = (m[d.type] || 0) + 1;
+        });
+        const crossRows = [
+            ["ตำแหน่ง", ...typeKeys, "รวม"]
+        ];
+        posCounts.forEach(([p, n]) => crossRows.push([p, ...typeKeys.map(t => matrix[p][t] || 0), n]));
+        crossRows.push(["รวมทั้งหมด", ...typeKeys.map(t => rows.filter(d => d.type === t).length), rows.length]);
+        const crossSheet = XLSX.utils.aoa_to_sheet(crossRows);
+        crossSheet["!cols"] = [{
+            wch: 40
+        }, ...typeKeys.map(() => ({
+            wch: 18
+        })), {
+            wch: 12
+        }];
+        XLSX.utils.book_append_sheet(wb, crossSheet, sanitizeSheetName("ตำแหน่งแยกประเภท", usedNames));
+
+        /* ชีทข้อมูลทั้งหมด (ตามตัวกรองปัจจุบัน) */
+        XLSX.utils.book_append_sheet(wb, buildSheetFromRows(rows, headers), sanitizeSheetName("ข้อมูลทั้งหมด",
+            usedNames));
+
+        /* ชีทแยกตามฟิลด์ที่เลือก */
+        groupKeys.forEach(k => {
+            XLSX.utils.book_append_sheet(wb, buildSheetFromRows(groups[k], headers), sanitizeSheetName(k,
+                usedNames));
         });
 
-        document.getElementById("exportPosSearch").addEventListener("input", e => {
-            const q = e.target.value.trim().toLowerCase();
-            document.querySelectorAll("#exportPosList label").forEach(l =>
-                l.classList.toggle("hidden", !!q && !l.dataset.val.toLowerCase().includes(q)));
-        });
+        const dateStr = new Date().toLocaleDateString("th-TH").replace(/\//g, "-");
+        XLSX.writeFile(wb, `ข้อมูลบุคลากร_${dateStr}.xlsx`);
+    } catch (err) {
+        console.error(err);
+        alert("เกิดข้อผิดพลาดขณะสร้างไฟล์ Excel: " + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = originalLabel;
+    }
+}
 
-        fetch("footer.html")
-            .then(r => r.text())
-            .then(html => { document.getElementById("footer").innerHTML = html; })
-            .catch(err => console.warn("โหลด footer ไม่สำเร็จ:", err));
+/* ══════════════════════════════════════════
+   KICK-OFF
+══════════════════════════════════════════ */
+document.getElementById("exportFieldList").addEventListener("change", e => {
+    const key = e.target.dataset.key;
+    if (key) exportFieldState[key] = e.target.checked;
+});
 
-        loadSheetData();
-    </script>
+document.getElementById("exportPosList").addEventListener("change", e => {
+    const label = e.target.closest("label");
+    if (!label) return;
+    exportPosSet[e.target.checked ? "add" : "delete"](label.dataset.val);
+    updateExportPosCount();
+});
 
-    <script src="js/page-log.js"></script>
-</body>
-</html>
+document.getElementById("exportPosSearch").addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll("#exportPosList label").forEach(l =>
+        l.classList.toggle("hidden", !!q && !l.dataset.val.toLowerCase().includes(q)));
+});
+
+fetch("footer.html")
+    .then(r => r.text())
+    .then(html => {
+        document.getElementById("footer").innerHTML = html;
+    })
+    .catch(err => console.warn("โหลด footer ไม่สำเร็จ:", err));
+
+loadSheetData(); <
+/script>
+
+<
+script src = "js/page-log.js" > < /script> <
+    /body> <
+    /html>

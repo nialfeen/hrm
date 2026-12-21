@@ -3,156 +3,157 @@
 ══════════════════════════════════════════════ */
 
 /* ── Variables & Custom Properties ── */
-:root {
-    --header-height: 65px;
+: root {
+    --header - height: 65 px;
 }
 
 /* ── Base Header ── */
-.site-header {
-    background: var(--navy);
-    position: sticky;
-    top: 0;
-    z-index: 9999;
-    overflow: visible; /* ห้าม hidden — dropdown จะถูก clip */
-    box-shadow: 0 4px 32px rgba(0, 0, 0, .45);
-    border-bottom: 2px solid var(--gold);
-    color: #e2c97e !important;
-}
+.site - header {
+        background: var (--navy);
+        position: sticky;
+        top: 0;
+        z - index: 9999;
+        overflow: visible; /* ห้าม hidden — dropdown จะถูก clip */
+        box - shadow: 0 4 px 32 px rgba(0, 0, 0, .45);
+        border - bottom: 2 px solid
+        var (--gold);
+        color: #e2c97e!important;
+    }
 
-.header-inner {
-    max-width: 1380px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: flex;
-    align-items: stretch;
-    height: var(--header-height);
-    overflow: visible; /* ห้าม hidden — dropdown จะถูก clip */
-}
+    .header - inner {
+        max - width: 1380 px;
+        margin: 0 auto;
+        padding: 0 20 px;
+        display: flex;
+        align - items: stretch;
+        height: var (--header - height);
+        overflow: visible; /* ห้าม hidden — dropdown จะถูก clip */
+    }
 
-/* ── Logo ── */
-.logo-block {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding-right: 24px;
-    border-right: 1px solid rgba(201, 168, 76, .2);
-    flex-shrink: 0;
-}
+    /* ── Logo ── */
+    .logo - block {
+        display: flex;
+        align - items: center;
+        gap: 14 px;
+        padding - right: 24 px;
+        border - right: 1 px solid rgba(201, 168, 76, .2);
+        flex - shrink: 0;
+    }
 
-.logo-emblem {
-    width: 40px;
-    height: 40px;
-}
+    .logo - emblem {
+        width: 40 px;
+        height: 40 px;
+    }
 
-.logo-text h1 {
-    font-family: 'Noto Serif Thai', serif;
-    font-size: .95rem;
-    font-weight: 700;
-    color: var(--gold-light);
-    line-height: 1.25;
-    white-space: nowrap;
-}
+    .logo - text h1 {
+        font - family: 'Noto Serif Thai', serif;
+        font - size: .95 rem;
+        font - weight: 700;
+        color: var (--gold - light);
+        line - height: 1.25;
+        white - space: nowrap;
+    }
 
-.logo-text p,
-.logo-text h6 {
-    font-size: .68rem;
-    color: rgba(255, 255, 255, .35);
-    font-weight: 300;
-    white-space: nowrap;
-}
+    .logo - text p,
+    .logo - text h6 {
+        font - size: .68 rem;
+        color: rgba(255, 255, 255, .35);
+        font - weight: 300;
+        white - space: nowrap;
+    }
 
-/* ── Main Navigation ── */
-.main-nav {
-    flex: 1;
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    overflow: visible; /* overflow-x: auto ทำให้ dropdown ถูกตัด */
-    padding-left: 8px;
-}
+    /* ── Main Navigation ── */
+    .main - nav {
+        flex: 1;
+        display: flex;
+        align - items: stretch;
+        justify - content: center;
+        overflow: visible; /* overflow-x: auto ทำให้ dropdown ถูกตัด */
+        padding - left: 8 px;
+    }
 
-.main-nav a,
-.nav-dropdown > a {
-    display: flex;
-    align-items: center;
-    padding: 0 16px;
-    font-size: .84rem;
-    font-weight: 500;
-    color: rgba(255, 255, 255, .55);
-    text-decoration: none;
-    white-space: nowrap;
-    position: relative;
-    transition: color .18s;
-    flex-shrink: 0;
-}
+    .main - nav a,
+    .nav - dropdown > a {
+        display: flex;
+        align - items: center;
+        padding: 0 16 px;
+        font - size: .84 rem;
+        font - weight: 500;
+        color: rgba(255, 255, 255, .55);
+        text - decoration: none;
+        white - space: nowrap;
+        position: relative;
+        transition: color .18 s;
+        flex - shrink: 0;
+    }
 
-.main-nav a::after,
-.nav-dropdown > a::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 12px;
-    right: 12px;
-    height: 2px;
-    background: var(--gold);
-    border-radius: 1px 1px 0 0;
-    transform: scaleX(0);
-    transition: transform .22s cubic-bezier(.4, 0, .2, 1);
-}
+    .main - nav a::after,
+    .nav - dropdown > a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 12 px;
+        right: 12 px;
+        height: 2 px;
+        background: var (--gold);
+        border - radius: 1 px 1 px 0 0;
+        transform: scaleX(0);
+        transition: transform .22 s cubic - bezier(.4, 0, .2, 1);
+    }
 
-.main-nav a:hover,
-.nav-dropdown:hover > a {
-    color: rgba(255, 255, 255, .9);
-}
+    .main - nav a: hover,
+    .nav - dropdown: hover > a {
+        color: rgba(255, 255, 255, .9);
+    }
 
-.main-nav a:hover::after,
-.nav-dropdown:hover > a::after {
-    transform: scaleX(.6);
-    opacity: .5;
-}
+    .main - nav a: hover::after,
+    .nav - dropdown: hover > a::after {
+        transform: scaleX(.6);
+        opacity: .5;
+    }
 
-.main-nav a.active {
-    color: var(--gold-light);
-}
+    .main - nav a.active {
+        color: var (--gold - light);
+    }
 
-.main-nav a.active::after {
-    transform: scaleX(1);
-}
+    .main - nav a.active::after {
+        transform: scaleX(1);
+    }
 
-/* ── Status Block ── */
-.header-status {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 20px;
-    border-left: 1px solid rgba(201, 168, 76, .2);
-}
+    /* ── Status Block ── */
+    .header - status {
+        display: inline - flex;
+        flex - direction: column;
+        align - items: center;
+        gap: 6 px;
+        padding: 10 px 20 px;
+        border - left: 1 px solid rgba(201, 168, 76, .2);
+    }
 
-.status-top {
-    font-size: .85rem;
-    font-weight: 600;
-    color: #e2c97e;
-    letter-spacing: .18em;
-}
+    .status - top {
+        font - size: .85 rem;
+        font - weight: 600;
+        color: #e2c97e;
+        letter - spacing: .18 em;
+    }
 
-.status-row {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
+    .status - row {
+        display: flex;
+        align - items: center;
+        gap: 7 px;
+    }
 
-.status-label {
-    font-size: .70rem;
-    font-weight: 600;
-    color: #e2c97e;
-    letter-spacing: .06em;
-}
+    .status - label {
+        font - size: .70 rem;
+        font - weight: 600;
+        color: #e2c97e;
+        letter - spacing: .06 em;
+    }
 
-.status-dot {
-    width: 7px;
-    height: 7px;
-    background: #4caf50;
+    .status - dot {
+        width: 7 px;
+        height: 7 px;
+        background: #4caf50;
     border-radius: 50%;
     animation: blink 2s ease-in-out infinite;
 }
@@ -368,33 +369,37 @@
     .mobile-menu a:hover,
     .mobile-menu a.active {
         background: rgba(201, 168, 76, .1);
-        color: #e2c97e;
+        color: # e2c97e;
     }
 
-    .mobile-menu-section {
-        padding: 8px 20px 4px;
-        font-size: .68rem;
-        font-weight: 700;
+    .mobile - menu - section {
+        padding: 8 px 20 px 4 px;
+        font - size: .68 rem;
+        font - weight: 700;
         color: rgba(201, 168, 76, .5);
-        letter-spacing: .12em;
-        text-transform: uppercase;
+        letter - spacing: .12 em;
+        text - transform: uppercase;
     }
 
-    .mobile-menu-footer {
+    .mobile - menu - footer {
         display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 14px 20px;
-        border-top: 1px solid rgba(201, 168, 76, .2);
+        align - items: center;
+        gap: 8 px;
+        padding: 14 px 20 px;
+        border - top: 1 px solid rgba(201, 168, 76, .2);
         color: #e2c97e;
-        font-size: .78rem;
+        font - size: .78 rem;
     }
 
-    .mobile-menu-footer .status-dot {
-        flex-shrink: 0;
+    .mobile - menu - footer.status - dot {
+        flex - shrink: 0;
     }
 }
 
 /* ── ซ่อน hamburger / drawer บนจอใหญ่ ── */
-.hamburger-btn { display: none; }
-.mobile-menu   { display: none; }
+.hamburger - btn {
+        display: none;
+    }
+    .mobile - menu {
+        display: none;
+    }
