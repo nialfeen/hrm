@@ -207,8 +207,23 @@ body::after {
 }
 
 .card:hover .card-photo img {
-    transform: scale(1.05);
+    transform: none;
     filter: saturate(1.15) brightness(1.04);
+}
+
+@media (hover: none), (pointer: coarse) {
+    .card:hover {
+        transform: translateY(0) scale(1);
+    }
+
+    .card:hover .card-photo img {
+        transform: none;
+    }
+
+    .card:hover::before {
+        opacity: 0;
+        animation: none;
+    }
 }
 
 /* Photo placeholder */
